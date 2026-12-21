@@ -1,0 +1,27 @@
+{
+  "class": "PALADIN",
+  "format": "standard",
+  "groups": {
+    "end_of_turn": ["Twilight Egg", "Sandfury Aura", "Spearheart Sentry", "Scalebreaker Bulwark", "Inspiring Maul", "Toreth the Unbreaking"]
+  },
+  "rules": [
+    {"id": "paladin-pure", "archetype": "Pure Paladin", "when": {"count": {"class": "NEUTRAL"}, "max": 0}, "note": "Чистый паладин: ни одной нейтральной карты. Стоит первым, потому что пакеты аур и конца хода у него те же."},
+    {"id": "paladin-quest", "archetype": "Quest Paladin", "when": {"card": "Dive the Golakka Depths"}},
+    {"id": "paladin-imbue", "archetype": "Imbue Paladin", "when": {"count": {"keyword": "imbue"}, "min": 4}, "note": "Выше Бесконечности: в насыщении иногда играют и Hand of Infinity."},
+    {"id": "paladin-aggro", "archetype": "Aggro Paladin", "when": {"count": {"type": "MINION", "max_cost": 1}, "min": 8}, "note": "Восемь и больше разных существ за 0-1 маны. В остальных колодах класса их не больше пяти."},
+    {"id": "paladin-infinity", "archetype": "Infinity Paladin", "when": {"card": "Hand of Infinity"}, "note": "Выше Н'Зота и Умбры: они часто дополняют эту комбинацию."},
+    {"id": "paladin-archmage", "archetype": "Archmage Paladin", "when": {"cards": ["Endbringer Umbra", "Scarlet Recruiter"]}, "note": "Умбра с Алой вербовщицей; без вербовщицы Умбра означает Mill."},
+    {"id": "paladin-mill", "archetype": "Mill Paladin", "when": {"card": "Endbringer Umbra"}, "note": "Выше Н'Зота: в Mill он обычно тоже есть."},
+    {"id": "paladin-mill-recruiter", "archetype": "Mill Paladin", "when": {"cards": ["N'Zoth, Dream's End", "Scarlet Recruiter"]}, "note": "Mill без Умбры: вербовщица с Н'Зотом. В N'Zoth Paladin вербовщицы не бывает."},
+    {"id": "paladin-nzoth", "archetype": "N'Zoth Paladin", "when": {"card": "N'Zoth, Dream's End"}},
+    {"id": "paladin-end-of-turn", "archetype": "End of Turnadin", "when": {"group": "end_of_turn", "min": 4}, "note": "Тот же костяк бывает у чистого паладина, но здесь есть нейтральные карты."},
+    {"id": "paladin-handbuff", "archetype": "Handbuff Paladin", "when": {"card": "Grimestreet Outfitter"}},
+    {"id": "paladin-dude", "archetype": "Dude Paladin", "when": {"card": "Muster for Battle"}, "note": "Рекруты Серебряной Длани. Ниже усиления руки: Muster for Battle есть и там."},
+    {"id": "paladin-finja", "archetype": "Finja Paladin", "when": {"card": "Finja, the Flying Star"}, "note": "Выше Holy: Мурлиндзя с мурлоками даёт имя и при Oathbinder's Aura. С заданием остаётся Quest."},
+    {"id": "paladin-holy", "archetype": "Holy Paladin", "when": {"card": "Oathbinder's Aura"}, "note": "Выше Аур: с Oathbinder's Aura колода остаётся Holy даже при Гелбине."},
+    {"id": "paladin-yshaarj", "archetype": "Y'Shaarj Paladin", "when": {"card": "Y'Shaarj, Titan Bane"}, "note": "Ниже Holy: Й'Шарадж встречается и там, имя даёт только без Oathbinder's Aura."},
+    {"id": "paladin-deios", "archetype": "Deios Paladin", "when": {"card": "Chrono-Lord Deios"}, "note": "Ниже Mill, Н'Зота и Й'Шараджа: там Дейос имя не меняет. Выше общего правила по заклинаниям света."},
+    {"id": "paladin-aura", "archetype": "Aura Paladin", "when": {"card": "Gelbin of Tomorrow"}, "note": "Гелбин с аурами без Oathbinder's Aura."},
+    {"id": "paladin-holy-spells", "archetype": "Holy Paladin", "when": {"count": {"school": "HOLY"}, "min": 8}, "note": "Варианты без Oathbinder's Aura: колода в основном из заклинаний света."}
+  ]
+}

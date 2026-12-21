@@ -1,0 +1,25 @@
+{
+  "class": "MAGE",
+  "format": "standard",
+  "groups": {
+    "leyline": ["The Arcanomicon", "Bursting Leyline", "Ley Walker", "Crystallized Leyline", "Surge Needle", "Mystic Runesaber", "Leyline Nexus"],
+    "summoner": ["Constellar's Calling", "Khadgar", "Isiset", "Code Violet"],
+    "burn": ["Contraband Wands", "Scorching Winds", "Violet Spellwing", "Tunneling Geomancer", "Time-Twisted Seer", "Spellweaver's Brilliance", "Story of the Waygate", "Smoldering Grove", "Arcane Barrage", "Arcane Flow", "Archmage Kalec"]
+  },
+  "rules": [
+    {"id": "mage-quest", "archetype": "Quest Mage", "when": {"card": "The Forbidden Sequence"}, "note": "Задание важнее любых других пакетов, включая силовые линии."},
+    {"id": "mage-leyline", "archetype": "Leyline Mage", "when": {"group": "leyline", "min": 3}, "note": "Выше призыва и урона: их карты часто дополняют силовые линии."},
+    {"id": "mage-imbue", "archetype": "Imbue Mage", "when": {"count": {"keyword": "imbue"}, "min": 3}},
+    {"id": "mage-deios", "archetype": "Deios Mage", "when": {"card": "Chrono-Lord Deios"}, "note": "Выше драконов: их здесь набирается пять, но имя даёт Дейос. Ниже насыщения: там он только добавка."},
+    {"id": "mage-secret", "archetype": "Secret Mage", "when": {"count": {"keyword": "secret", "type": "SPELL"}, "min": 3}},
+    {"id": "mage-dragon", "archetype": "Dragon Mage", "when": {"count": {"race": "DRAGON"}, "min": 5}},
+    {"id": "mage-cthun", "archetype": "C'Thun Mage", "when": {"card": "C'Thun, Eye of the Empire"}, "note": "Выше Токи: она бывает в колоде с К'Туном."},
+    {"id": "mage-big-spell", "archetype": "Big Spell Mage", "when": {"all": [{"card": "Spire Security"}, {"any": [{"card": "Isiset"}, {"count": {"type": "SPELL", "min_cost": 6}, "min": 3}]}]}, "note": "Spire Security играют и элементали, поэтому нужны ещё Изисет или три дорогих заклинания. Выше призыва и Токи: Кадгар, Изисет и Токи встречаются и здесь."},
+    {"id": "mage-elemental", "archetype": "Elemental Mage", "when": {"any": [{"count": {"race": "ELEMENTAL"}, "min": 7}, {"all": [{"count": {"race": "ELEMENTAL"}, "min": 6}, {"card": "Spire Security"}]}]}, "note": "В Burn Mage бывает до шести разных элементалей, поэтому шести хватает только вместе со Spire Security."},
+    {"id": "mage-summoner", "archetype": "Summoner Mage", "when": {"all": [{"group": "summoner", "min": 2}, {"any": [{"not": {"card": "Timelooper Toki"}}, {"cards": ["Khadgar", "Isiset"], "min": 1}]}]}, "note": "С Токи нужен Кадгар или Изисет: одни Constellar's Calling и Code Violet есть и в Toki Mage. Одна такая карта бывает и у Манашторма, поэтому нужны две. Выше Токи: она часто играет в призыве."},
+    {"id": "mage-yogg", "archetype": "Yogg Mage", "when": {"all": [{"card": "Mastermind Yogg-Saron"}, {"not": {"cards": ["Jailhouse Manastorm", "Timelooper Toki"], "min": 1}}]}, "note": "Йогг без Манашторма и Токи: с ними он только добавка. Выше урона: дешёвые карты урона есть и здесь."},
+    {"id": "mage-burn", "archetype": "Burn Mage", "when": {"group": "burn", "min": 3}, "note": "Одна-две карты из этого списка бывают и у Манашторма."},
+    {"id": "mage-toki", "archetype": "Toki Mage", "when": {"card": "Timelooper Toki"}, "note": "Токи даёт имя, только если нет другого плана."},
+    {"id": "mage-manastorm", "archetype": "Manastorm Mage", "when": {"card": "Jailhouse Manastorm"}, "note": "Манашторм есть почти во всех контрольных магах, поэтому правило последнее."}
+  ]
+}

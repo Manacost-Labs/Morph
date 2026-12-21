@@ -1,0 +1,24 @@
+{
+  "class": "HUNTER",
+  "format": "standard",
+  "groups": {
+    "mech": ["Tinker", "Flamespitter", "Tank Regiment", "Bombardment", "Vaultkeeper", "Mimiron", "Unstable Prototype"],
+    "companion": ["Talya Earthstrider", "Roam Free", "Spiritspeaker", "Migrating Elekk"],
+    "dragon_support": ["Ebyssian", "Supply Run", "Stonetalon Striker", "Ebonscale Scout", "Carrier Whelp", "Darkscale Broodmother", "Petal Peddler"],
+    "face": ["Arcane Shot", "Quick Shot", "Precise Shot", "Wound Prey", "Rockskipper", "Quel'dorei Fletcher", "Reinforcement Rallier", "Confront the Tol'vir", "Smuggled Shovel", "Beast Tripwire", "Arcane Tripwire"]
+  },
+  "rules": [
+    {"id": "hunter-quest", "archetype": "Quest Hunter", "when": {"card": "The Food Chain"}},
+    {"id": "hunter-imbue", "archetype": "Imbue Hunter", "when": {"count": {"keyword": "imbue"}, "min": 3}, "note": "Одна-две карты насыщения встречаются и в других колодах; от трёх это уже план. Выше Н'Зота: он бывает и здесь."},
+    {"id": "hunter-cthun", "archetype": "C'Thun Hunter", "when": {"card": "C'Thun, Eye of the Empire"}},
+    {"id": "hunter-companion", "archetype": "Companion Hunter", "when": {"group": "companion", "min": 3}, "note": "Пакет Тальи и спутников важнее Н'Зота и механизмов, поэтому правило стоит выше них."},
+    {"id": "hunter-nzoth-mech", "archetype": "N'Zoth Mech Hunter", "when": {"all": [{"card": "N'Zoth, Dream's End"}, {"group": "mech", "min": 3}]}, "note": "Н'Зот с пакетом механизмов. Mechacycle в группу не входит: его играет и обычный Н'Зот."},
+    {"id": "hunter-nzoth", "archetype": "N'Zoth Hunter", "when": {"card": "N'Zoth, Dream's End"}, "note": "Н'Зот без пакета механизмов: план на предсмертных хрипах."},
+    {"id": "hunter-mech", "archetype": "Mech Hunter", "when": {"group": "mech", "min": 3}, "note": "Тот же пакет механизмов, но без Н'Зота."},
+    {"id": "hunter-dragon", "archetype": "Dragon Hunter", "when": {"group": "dragon_support", "min": 3}, "note": "Считаем карты поддержки драконов, а не самих драконов: драконов в колоде бывает мало."},
+    {"id": "hunter-contraband-face", "archetype": "Contraband Face Hunter", "when": {"all": [{"card": "King of the Underbelly"}, {"group": "face", "min": 5}]}, "note": "Та же агрессия, но с Королем Клоаки и его контрабандой в дополнительной колоде. В обычной Face Hunter его нет."},
+    {"id": "hunter-face", "archetype": "Face Hunter", "when": {"group": "face", "min": 5}, "note": "Прямой урон и дешёвая агрессия."},
+    {"id": "hunter-beast", "archetype": "Beast Hunter", "when": {"count": {"race": "BEAST"}, "min": 5}, "note": "Много зверей и ни одного из планов выше."},
+    {"id": "hunter-magmaw", "archetype": "Magmaw Hunter", "when": {"card": "Magmaw"}, "note": "Магмарь есть в трети колод класса, почти всегда с механизмами. Имя даёт, только если другого плана нет."}
+  ]
+}

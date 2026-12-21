@@ -1,0 +1,40 @@
+{
+  "class": "DRUID",
+  "format": "standard",
+  "groups": {
+    "attack": ["Widow's Bite", "Secret Ingredient", "Spiderling", "Spider Rider"],
+    "treant": ["Tranquil Treant", "Felwood Treant", "TREEEES!!!", "Splintered Reality", "Wildwood Circle"]
+  },
+  "rules": [
+    {"id": "druid-quest", "archetype": "Quest Druid", "when": {"card": "Restore the Wild"}},
+    {"id": "druid-chef", "archetype": "Chef Druid", "when": {"card": "Chef Neth'rek"},
+     "note": "Шеф задаёт условие на сборку всей колоды. Выше зверей: Titan Sized есть и здесь"},
+    {"id": "druid-imbue", "archetype": "Imbue Druid", "when": {"count": {"keyword": "imbue"}, "min": 2},
+     "note": "Хватает двух: в других колодах друида нет ни одной карты насыщения. Выше Меритры: она бывает и здесь"},
+    {"id": "druid-treant", "archetype": "Treant Druid", "when": {"group": "treant", "min": 3},
+     "note": "Один-два древня (обычно Felwood Treant) есть почти у всех. Выше Йогга: он здесь только добавка"},
+    {"id": "druid-beast-attack", "archetype": "Beast Attack Druid",
+     "when": {"cards": ["Infest the Scullery", "Titan Sized", "Freya, Emerald Architect"]}},
+    {"id": "druid-attack", "archetype": "Attack Druid", "when": {"any": [{"card": "Infest the Scullery"}, {"group": "attack"}]},
+     "note": "Infest the Scullery или все четыре остальные карты атаки героя. Выше К'Туна и Меритры: в этой колоде они только добавка к атаке героя"},
+    {"id": "druid-beast", "archetype": "Beast Druid", "when": {"cards": ["Titan Sized", "Freya, Emerald Architect"]},
+     "note": "Выше предсмертных хрипов: Н'Зот и Аммуна бывают и у зверей"},
+    {"id": "druid-deathrattle", "archetype": "Deathrattle Druid", "when": {"any": [{"card": "Ammunae"}, {"all": [{"card": "N'Zoth, Dream's End"}, {"count": {"keyword": "deathrattle"}, "min": 5}]}]},
+     "note": "Выше К'Туна: с Аммуной колода называется по предсмертным хрипам. Без Аммуны нужен настоящий набор хрипов"},
+    {"id": "druid-nzoth", "archetype": "N'Zoth Druid", "when": {"card": "N'Zoth, Dream's End"},
+     "note": "Н'Зот без Аммуны и почти без хрипов: например, ради Яйца Келоса"},
+    {"id": "druid-cthun", "archetype": "C'Thun Druid", "when": {"card": "C'Thun, Eye of the Empire"}},
+    {"id": "druid-merithra", "archetype": "Merithra Druid", "when": {"card": "Merithra of the Dream"},
+     "note": "Ниже К'Туна: Меритра есть в большинстве его колод и имя не меняет"},
+    {"id": "druid-azshara", "archetype": "Azshara Druid", "when": {"card": "Lady Azshara"},
+     "note": "Азшара даёт имя, только если нет более сильного плана выше"},
+    {"id": "druid-lohcky", "archetype": "Loh-cky Druid", "when": {"card": "Loh, the Living Legend"}},
+    {"id": "druid-krona", "archetype": "Krona Druid", "when": {"card": "Krona, Keeper of Eons"}},
+    {"id": "druid-yogg", "archetype": "Yogg Druid", "when": {"card": "Mastermind Yogg-Saron"},
+     "note": "Йогг есть и у Кроны, Меритры и Азшары, поэтому ниже них"},
+    {"id": "druid-yshaarj", "archetype": "Y'Shaarj Druid", "when": {"card": "Y'Shaarj, Titan Bane"},
+     "note": "Й'Шарадж часто бывает добавкой, имя даёт только без другого плана"},
+    {"id": "druid-beast-tribal", "archetype": "Beast Druid", "when": {"count": {"race": "BEAST"}, "min": 7},
+     "note": "Много зверей, но без пары Titan Sized и Freya"}
+  ]
+}

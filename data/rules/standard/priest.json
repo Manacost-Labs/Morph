@@ -1,0 +1,40 @@
+{
+  "class": "PRIEST",
+  "format": "standard",
+  "groups": {
+    "shadow_aggro": ["Dark Deacon", "Gravedawn Voidbulb", "Follow the Ghosts", "Blade of The Black Empire", "Elder Word: Flay", "Entropic Rift"],
+    "removal": ["Shadow Word: Ruin", "Cease to Exist", "Moonwell", "Intertwined Fate", "Greater Healing Potion", "Holy Nova", "Cleansing Cleric", "Devouring Plague", "Slime 'em!", "Dark Terraforming"]
+  },
+  "rules": [
+    {"id": "priest-thief", "archetype": "Thief Priest", "when": {"card": "Azalina Soulsever"},
+     "note": "Азалина задаёт план даже рядом с К'Туном, Медивом или квестом, поэтому первая"},
+    {"id": "priest-egg", "archetype": "Egg Priest", "when": {"cards": ["The Egg of Khelos", "Holy Eggbearer"]},
+     "note": "Яйцо без носителя встречается как одиночная карта в других планах; Н'Зот здесь только поддержка"},
+    {"id": "priest-cthun", "archetype": "C'Thun Priest", "when": {"card": "C'Thun, Eye of the Empire"},
+     "note": "К'Тун важнее пакета Медива и Достичь равновесия"},
+    {"id": "priest-quest", "archetype": "Quest Priest", "when": {"cards": ["Reach Equilibrium", "Raith Van Geist"]},
+     "note": "Квест с Хладом ван Пиром остаётся квестовым и при Н'Зоте"},
+    {"id": "priest-nzoth", "archetype": "N'Zoth Priest", "when": {"card": "N'Zoth, Dream's End"},
+     "note": "Н'Зот вне квестового и яичного планов; выше контроля, потому что бывает вместе с Медивом"},
+    {"id": "priest-tyrande", "archetype": "Tyrande Priest", "when": {"cards": ["Tyrande", "Ysera, Emerald Aspect", "Greater Healing Potion"], "min": 3},
+     "note": "Одна Тиранда бывает и в контроле"},
+    {"id": "priest-imbue", "archetype": "Imbue Priest", "when": {"count": {"keyword": "imbue"}, "min": 5},
+     "note": "Две-четыре карты насыщения есть почти в любом контроле, план начинается с пяти"},
+    {"id": "priest-control", "archetype": "Control Priest", "when": {"card": "Medivh the Hallowed"},
+     "note": "Медив с Достичь равновесия без Хлада ван Пира - контроль, а не квест"},
+    {"id": "priest-quest-other", "archetype": "Quest Priest", "when": {"card": "Reach Equilibrium"},
+     "note": "Квест без Медива"},
+    {"id": "priest-control-removal", "archetype": "Control Priest", "when": {"group": "removal", "min": 4},
+     "note": "Контроль без Медива: колода из уничтожения и лечения. Выше тёмной оболочки, где такого набора не бывает"},
+    {"id": "priest-soothsayer-resurrect", "archetype": "Soothsayer Priest", "when": {"cards": ["Soothsayer", "Resuscitate"]},
+     "note": "Гадалка есть почти у всех, архетипом её делает возвращение из мёртвых"},
+    {"id": "priest-yogg", "archetype": "Yogg Priest", "when": {"all": [{"card": "Mastermind Yogg-Saron"}, {"group": "shadow_aggro", "min": 2}]},
+     "note": "Йогг в тёмной колоде; одиночный Йогг в сборной колоде не считается"},
+    {"id": "priest-deios", "archetype": "Deios Priest", "when": {"all": [{"card": "Chrono-Lord Deios"}, {"group": "shadow_aggro", "min": 3}]},
+     "note": "Та же тёмная оболочка с Дейосом вместо древнего бога"},
+    {"id": "priest-yshaarj", "archetype": "Y'Shaarj Priest", "when": {"card": "Y'Shaarj, Titan Bane"},
+     "note": "Только когда нет другого плана: в контроле и у Азалины И'Шарадж - просто крупная карта"},
+    {"id": "priest-soothsayer", "archetype": "Soothsayer Priest", "when": {"all": [{"card": "Soothsayer"}, {"group": "shadow_aggro", "min": 3}]},
+     "note": "Тёмная оболочка без древнего бога и Дейоса: из завершающих карт остаётся только Гадалка"}
+  ]
+}

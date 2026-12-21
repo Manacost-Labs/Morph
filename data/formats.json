@@ -1,0 +1,49 @@
+{
+  "standard": {
+    "rotated_sets": [
+      "ALTERAC_VALLEY",
+      "BATTLE_OF_THE_BANDS",
+      "BLACK_TEMPLE",
+      "BOOMSDAY",
+      "BRM",
+      "CORE_HIDDEN",
+      "DALARAN",
+      "DARKMOON_FAIRE",
+      "DEMON_HUNTER_INITIATE",
+      "DRAGONS",
+      "EXPERT1",
+      "GANGS",
+      "GILNEAS",
+      "GVG",
+      "ICECROWN",
+      "ISLAND_VACATION",
+      "KARA",
+      "LEGACY",
+      "LOE",
+      "LOOTAPALOOZA",
+      "NAXX",
+      "OG",
+      "PATH_OF_ARTHAS",
+      "RETURN_OF_THE_LICH_KING",
+      "REVENDRETH",
+      "SCHOLOMANCE",
+      "SPACE",
+      "STORMWIND",
+      "TGT",
+      "THE_BARRENS",
+      "THE_SUNKEN_CITY",
+      "TITANS",
+      "TROLL",
+      "ULDUM",
+      "UNGORO",
+      "VANILLA",
+      "WHIZBANGS_WORKSHOP",
+      "WILD_WEST",
+      "WONDERS",
+      "YEAR_OF_THE_DRAGON"
+    ],
+    "still_legal": [
+      "Dark Peddler"
+    ]
+  }
+}

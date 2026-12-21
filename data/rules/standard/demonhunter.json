@@ -1,0 +1,33 @@
+{
+  "class": "DEMONHUNTER",
+  "format": "standard",
+  "groups": {
+    "void_soul": ["Void Soul", "Stardust Scythe", "Vicious Voidscale", "Void Blast"]
+  },
+  "rules": [
+    {"id": "dh-quest", "archetype": "Quest DH", "when": {"card": "Unleash the Colossus"}},
+    {"id": "dh-harold-void-soul", "archetype": "Harold Void Soul DH",
+     "when": {"all": [{"count": {"keyword": "herald"}, "min": 3}, {"group": "void_soul", "min": 3}]}},
+    {"id": "dh-harold", "archetype": "Harold DH", "when": {"count": {"keyword": "herald"}, "min": 3},
+     "note": "Выше К'Туна: колоды с пакетом Глашатая и К'Туном называются Harold DH"},
+    {"id": "dh-void-soul", "archetype": "Void Soul DH", "when": {"group": "void_soul", "min": 3},
+     "note": "Выше К'Туна, Н'Зота и Raza: с пакетом Void Soul они остаются дополнением"},
+    {"id": "dh-raza", "archetype": "Raza DH", "when": {"cards": ["Eredar Deceptor", "Enduring Roach"]},
+     "note": "Эта пара есть во всех Raza DH и больше нигде в классе, кроме одной Void Soul DH"},
+    {"id": "dh-void-cthun", "archetype": "Void C'Thun DH", "when": {"cards": ["C'Thun, Eye of the Empire", "Irida Sinseeker"]},
+     "note": "Слово Void в названии даёт Ирида; Cosmic Manifestations без неё имя не меняет"},
+    {"id": "dh-cthun", "archetype": "C'Thun DH", "when": {"card": "C'Thun, Eye of the Empire"}},
+    {"id": "dh-void", "archetype": "Void DH", "when": {"cards": ["Irida Sinseeker", "Cosmic Manifestations"]},
+     "note": "Выше Н'Зота: Ирида вместе с Cosmic Manifestations важнее для названия. Одна Ирида с Н'Зотом остаётся N'Zoth DH"},
+    {"id": "dh-nzoth", "archetype": "N'Zoth DH", "when": {"card": "N'Zoth, Dream's End"}},
+    {"id": "dh-rush", "archetype": "Rush DH", "when": {"cards": ["Broodqueen Sha'kar", "Insect Claw"]}},
+    {"id": "dh-no-minion", "archetype": "No Minion DH",
+     "when": {"all": [{"count": {"type": "MINION"}, "max": 1}, {"count": {"type": "SPELL"}, "min": 10}]},
+     "note": "Единственное допустимое существо обычно Броксигар. Порог заклинаний отсекает неполные списки"},
+    {"id": "dh-demon", "archetype": "Demon DH", "when": {"count": {"race": "DEMON"}, "min": 5}},
+    {"id": "dh-yogg", "archetype": "Yogg DH", "when": {"card": "Mastermind Yogg-Saron"},
+     "note": "Ниже остальных планов: в Void Soul DH Йогг имя не меняет"},
+    {"id": "dh-broxigar", "archetype": "Broxigar DH", "when": {"card": "Broxigar"},
+     "note": "Броксигар есть в двух третях колод класса, имя даёт только без другого плана, поэтому последним"}
+  ]
+}
