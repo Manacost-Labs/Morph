@@ -8,8 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .deckcode import Deck
-
-DATA = Path(__file__).resolve().parent.parent / "data"
+from .store import DATA
 
 
 @dataclass(frozen=True)
@@ -25,6 +24,7 @@ class Card:
     races: frozenset[str]
     school: str | None
     runes: tuple[int, int, int]
+    legendary: bool = False
 
 
 class CardDB:
@@ -36,8 +36,10 @@ class CardDB:
             self.by_id[c["id"]] = Card(
                 c["id"], c["name"], c["ru"], c["cost"], c["type"], c["set"], tuple(c["classes"]),
                 frozenset(c["keywords"]), frozenset(c["races"]), c.get("school"), tuple(c.get("runes", (0, 0, 0))),
+                c.get("legendary", False),
             )
-        self.names = {c.name for c in self.by_id.values()}
+        self.by_name = {c.name: c for c in self.by_id.values()}
+        self.names = set(self.by_name)
 
 
 class DeckView:

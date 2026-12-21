@@ -1,0 +1,22 @@
+services:
+  morph:
+    build: .
+    image: morph
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MORPH_PORT:-8090}:8090"
+    volumes:
+      - state:/state
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+volumes:
+  state:

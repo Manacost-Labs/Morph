@@ -1,0 +1,6 @@
+*
+!archetype_engine
+!data
+data/holdout
+**/__pycache__
+**/*.tmp

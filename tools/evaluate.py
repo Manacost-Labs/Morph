@@ -11,8 +11,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from archetype_engine.corpus import bag  # noqa: E402
 from archetype_engine.deckcode import decode  # noqa: E402
-from archetype_engine.engine import Detector, _bag  # noqa: E402
+from archetype_engine.engine import Detector  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--class", dest="cls")
@@ -24,14 +25,15 @@ args = ap.parse_args()
 det = Detector(similar=args.full, only_class=args.cls)
 rows = [json.loads(line) for line in open(args.decks, encoding="utf-8")]
 rows = [r for r in rows if not args.cls or r["class"] == args.cls.upper()]
-known = det.known
+known = det.known.decks
 stats, trust = defaultdict(Counter), defaultdict(Counter)
+known = {key: list(decks) for key, decks in known.items()}
 confusion, per_rule, wrong = Counter(), defaultdict(Counter), []
 for r in rows:
     if args.full:
         key = ("standard", r["class"])
-        bag = _bag(det.view(decode(r["code"])))
-        det.known = {key: [k for k in known[key] if k[1] != bag]}
+        mine = bag(det.view(decode(r["code"])))
+        det.known.decks[key] = [k for k in known[key] if k.bag != mine]
     res = det.detect(r["code"])
     outcome = "ok" if res.archetype == r["archetype"] else "none" if res.archetype is None else "wrong"
     if r["recent"]:
