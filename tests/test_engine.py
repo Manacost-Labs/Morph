@@ -6,8 +6,9 @@ from pathlib import Path
 
 from archetype_engine.cards import CardDB
 from archetype_engine.deckcode import DeckCodeError, decode
-from archetype_engine.engine import DATA, Detector
+from archetype_engine.engine import Detector
 from archetype_engine.rules import RuleError, RuleSet
+from archetype_engine.store import DATA
 
 VOID_CTHUN = "AAECAea5AwSongbDgweD2gfziQgN4fgF0J4G3v8G/oMHqocHtpcHzpsHm7AHlb8Ht+EH1+kHvoEI+4kIAAA="
 WILD = "AAEBAea5AwSongbDgweD2gfziQgN4fgF0J4G3v8G/oMHqocHtpcHzpsHm7AHlb8Ht+EH1+kHvoEI+4kIAAA="

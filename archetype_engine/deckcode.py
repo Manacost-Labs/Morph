@@ -5,6 +5,7 @@ import base64
 import binascii
 from dataclasses import dataclass, field
 
+MAX_COPIES, MAX_CARDS = 30, 100  # far above any real deck; keeps hostile codes cheap
 FORMATS = {1: "wild", 2: "standard", 3: "classic", 4: "twist"}
 
 
@@ -56,6 +57,8 @@ def decode(code: str) -> Deck:
             for _ in range(next(numbers)):
                 dbf = next(numbers)
                 cards.append((dbf, copies or next(numbers)))
+                if len(cards) > MAX_CARDS:
+                    raise DeckCodeError("impossible number of cards")
         sideboard = []
         if next(numbers, 0) == 1:
             for copies in (1, 2, None):
@@ -67,4 +70,7 @@ def decode(code: str) -> Deck:
         raise DeckCodeError("deck code is truncated") from None
     if not cards:
         raise DeckCodeError("deck is empty")
+    counts = [n for _, n in cards] + [n for _, n, _ in sideboard]
+    if not all(1 <= n <= MAX_COPIES for n in counts) or sum(counts) > MAX_CARDS:
+        raise DeckCodeError("impossible number of cards")
     return Deck(fmt, heroes[0], tuple(cards), tuple(sideboard))

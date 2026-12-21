@@ -2,21 +2,27 @@
 from __future__ import annotations
 
 import json
-from collections import defaultdict
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from .cards import DATA, CardDB, DeckView
+from .cards import CardDB, DeckView
+from .corpus import Corpus
 from .deckcode import Deck, decode
-from .rules import RuleSet
+from .rules import Rule, RuleSet, validate
+from .store import Store
 
-# A neighbour must share this much of the deck, and beat the next archetype by the margin.
+# Without a rule, a neighbour must share this much of the deck and beat the next archetype by the margin.
 MIN_SIMILARITY = 0.70
 MIN_MARGIN = 0.10
 
-# A rule's answer is trusted by how close the deck is to known decks of that archetype.
-# On held-out rare decks the rules were right 89% of the time above HIGH, 76% above MEDIUM, 48% below.
-HIGH, MEDIUM = 0.70, 0.50
+# Trust in a rule's answer. "Foreign" cards are ones the archetype has never been seen with: they reveal
+# a brand-new archetype better than similarity alone (see tools/benchmark_adaptation.py).
+MEDIUM = {"similarity": 0.70, "foreign": 2}
+LOW = {"similarity": 0.50, "foreign": 4}
+
+
+def _is_below(level: dict, similarity: float, foreign: int) -> bool:
+    return similarity < level["similarity"] or foreign >= level["foreign"]
 
 
 @dataclass
@@ -31,6 +37,7 @@ class Result:
     rule: str | None = None
     evidence: list[str] = field(default_factory=list)
     similarity: float | None = None
+    foreign_cards: list[str] = field(default_factory=list)
     alternatives: list[str] = field(default_factory=list)
     unknown_cards: list[int] = field(default_factory=list)
     outdated_cards: list[str] = field(default_factory=list)
@@ -40,37 +47,53 @@ class Result:
 
 
 class Detector:
-    def __init__(self, data: Path = DATA, similar: bool = True, only_class: str | None = None):
-        self.db = CardDB(data / "cards.json")
+    def __init__(self, store: Store | Path | None = None, similar: bool = True, only_class: str | None = None,
+                 learned: bool = True, cards: Path | None = None):
+        """`learned=False` leaves only the hand-written knowledge; `cards` tries another card file."""
+        self.store = store = store if isinstance(store, Store) else Store(store)
+        data = store.data
+        self.db = CardDB(cards or data / "cards.json")
         self.rulesets: dict[tuple[str, str], RuleSet] = {}
         for path in sorted((data / "rules").glob("*/*.json")):
-            if only_class and path.stem != only_class.lower():
-                continue
-            rs = RuleSet(path, self.db)
-            self.rulesets[rs.format, rs.hero_class] = rs
+            if not only_class or path.stem == only_class.lower():
+                ruleset = RuleSet(path, self.db)
+                self.rulesets[ruleset.format, ruleset.hero_class] = ruleset
         self.legal: dict[str, set[str]] = {}
-        for fmt, spec in json.loads((data / "formats.json").read_text(encoding="utf-8")).items():
-            rotated = set(spec["rotated_sets"])
+        self.rotated: dict[str, set[str]] = {}
+        for fmt, spec in store.read("formats.json").items():
+            rotated = self.rotated[fmt] = set(spec["rotated_sets"])
             self.legal[fmt] = {c.name for c in self.db.by_id.values() if c.set not in rotated} | set(spec["still_legal"])
         self.names: dict[str, str] = {}
         for path in sorted((data / "names").glob("*.json")):
-            for name, entry in json.loads(path.read_text(encoding="utf-8")).items():
-                self.names[name] = entry["ru"]
-        self.known: dict[tuple[str, str], list[tuple[str, frozenset]]] = defaultdict(list)
-        if similar:
-            for path in sorted((data / "decks").glob("*.jsonl")):
-                with path.open(encoding="utf-8") as lines:
-                    for line in lines:
-                        row = json.loads(line)
-                        view = self.view(decode(row["code"]))
-                        if not (only_class and row["class"] != only_class.upper()):
-                            self.known[view.deck.format, row["class"]].append((row["archetype"], _bag(view)))
+            self.names.update({name: entry["ru"] for name, entry in json.loads(path.read_text(encoding="utf-8")).items()})
+        self.known = Corpus.load(data / "decks", self.view, only_class) if similar else Corpus()
+        self.learned: set[str] = set()
+        # Oldest first: each new archetype goes above the earlier ones, exactly as when it was checked.
+        for name, entry in store.learned().items() if learned else ():
+            if not only_class or entry["class"] == only_class.upper():
+                self.learn(name, entry["ru"], (entry["format"], entry["class"]), entry["rules"], entry["decks"])
+
+    def learn(self, archetype: str, name_ru: str, key: tuple[str, str], conditions: list[dict], codes: list[str]) -> None:
+        """Teach the engine a confirmed archetype. Its rules replace earlier learned ones and go first:
+        they were checked against every known deck of the class."""
+        ruleset, prefix = self.rulesets[key], f"learned:{archetype}:"
+        self.learned.add(archetype)
+        for i, when in enumerate(conditions):
+            validate(when, self.db, ruleset.groups, f"{prefix}{i + 1}")
+        kept = [r for r in ruleset.rules if not r.id.startswith(prefix)]
+        ruleset.rules = [Rule(f"{prefix}{i + 1}", archetype, when) for i, when in enumerate(conditions)] + kept
+        self.names[archetype] = name_ru
+        for code in codes:
+            self.known.add(self.view_code(code), archetype, key[1])
 
     def view(self, deck: Deck) -> DeckView:
         return DeckView(deck, self.db)
 
+    def view_code(self, code: str) -> DeckView:
+        return self.view(decode(code))
+
     def detect(self, code: str) -> Result:
-        return self.detect_view(self.view(decode(code)))
+        return self.detect_view(self.view_code(code))
 
     def detect_view(self, view: DeckView) -> Result:
         key = (view.deck.format, view.hero_class)
@@ -84,24 +107,24 @@ class Detector:
         if hits:
             rule, evidence = hits[0]
             others = [r.archetype for r, _ in hits[1:] if r.archetype != rule.archetype]
-            similarity = self._closest(view, key).get(rule.archetype, 0.0)
-            confidence = "high" if similarity >= HIGH else "medium" if similarity >= MEDIUM else "low"
+            closest = self.known.closest(view, key)
+            similarity = closest.get(rule.archetype, 0.0)
+            newcomer = max(self.learned & set(closest), key=closest.get, default=None)
+            if newcomer and newcomer != rule.archetype and closest[newcomer] >= max(MIN_SIMILARITY, similarity + MIN_MARGIN):
+                # An older rule caught a deck that is plainly closer to a recently confirmed archetype.
+                return self._similar(view, key, base)
+            foreign = self.known.foreign_cards(view, key, rule.archetype)
+            strange = len(foreign) + len(view.unknown)
+            confidence = ("low" if _is_below(LOW, similarity, strange)
+                          else "medium" if _is_below(MEDIUM, similarity, strange) else "high")
             return Result(rule.archetype, self.names.get(rule.archetype), source="rule", rule=rule.id,
                           confidence=confidence, needs_review=confidence == "low", evidence=evidence,
-                          similarity=round(similarity, 3), alternatives=list(dict.fromkeys(others))[:3], **base)
+                          similarity=round(similarity, 3), foreign_cards=foreign,
+                          alternatives=list(dict.fromkeys(others))[:3], **base)
         return self._similar(view, key, base)
 
-    def _closest(self, view: DeckView, key) -> dict[str, float]:
-        """Best similarity to a known deck, per archetype."""
-        bag, best = _bag(view), {}
-        for name, other in self.known.get(key, ()):
-            score = len(bag & other) / len(bag | other)
-            if score > best.get(name, 0):
-                best[name] = score
-        return best
-
     def _similar(self, view: DeckView, key, base) -> Result:
-        best = self._closest(view, key)
+        best = self.known.closest(view, key)
         top = sorted(best, key=best.get, reverse=True)[:4]
         margin = best[top[0]] - (best[top[1]] if len(top) > 1 else 0) if top else 0
         if top and best[top[0]] >= MIN_SIMILARITY and margin >= MIN_MARGIN:
@@ -111,6 +134,3 @@ class Detector:
         return Result(None, None, source="unknown", similarity=round(best[top[0]], 3) if top else None,
                       alternatives=top[:3], **base)
 
-
-def _bag(view: DeckView) -> frozenset:
-    return frozenset((name, i) for name, copies in view.copies.items() for i in range(copies))
