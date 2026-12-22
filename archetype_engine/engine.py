@@ -125,7 +125,7 @@ class Detector:
     def _decide(self, view: DeckView, key: tuple[str, str]) -> Result:
         base = dict(hero_class=view.hero_class, format=view.deck.format, unknown_cards=view.unknown)
         legal = self.legal.get(view.deck.format)
-        outdated = [name for name in view.cards if name not in legal] if legal else []
+        outdated = [name for name in [*view.cards, *sorted(view.sideboard - view.cards.keys())] if name not in legal] if legal else []
         if outdated:
             return Result(None, None, source="outdated", needs_review=False, outdated_cards=outdated, **base)
         ruleset = self.rulesets.get(key)

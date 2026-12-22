@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 from archetype_engine.cards import CardDB
@@ -66,6 +67,17 @@ class Detection(unittest.TestCase):
         view = self.det.view(type(deck)(deck.format, deck.hero, deck.cards + ((old.id, 1),)))
         res = self.det.detect_view(view)
         self.assertEqual((res.source, res.archetype, res.outdated_cards), ("outdated", None, ["Ancient Shieldbearer"]))
+
+    def test_sideboard_must_be_legal_too(self):
+        def with_sideboard(code, card):
+            deck = decode(code)
+            return self.det.detect_view(self.det.view(replace(deck, sideboard=((card, 1, deck.cards[0][0]),))))
+        rotated = next(c.id for c in self.det.db.by_id.values() if c.name == "Ancient Shieldbearer" and c.set == "OG")
+        res = with_sideboard(VOID_CTHUN, rotated)
+        self.assertEqual((res.source, res.outdated_cards), ("outdated", ["Ancient Shieldbearer"]))
+        self.assertEqual(self.det.detect(WILD).modifiers, ["STD"])
+        for card in (rotated, 10**8):  # the second one is not in the database
+            self.assertEqual(with_sideboard(WILD, card).modifiers, [])
 
     def test_unfamiliar_deck_is_sent_to_review(self):
         deck = decode(VOID_CTHUN)

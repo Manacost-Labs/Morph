@@ -2,7 +2,7 @@
 "Exodia Mage" with 40 cards and no duplicates. They are computed, so rules only have to know the plan.
 
 Described per format in data/formats.json, in the order they appear in a name:
-  when        a rule condition, or {"legal_in": format} when every card must be legal there
+  when        a rule condition, or {"legal_in": format} when every card, sideboard included, must be legal there
   rules_of    decks with this modifier are judged by the rules of another format
   unless      not used together with this modifier
   already_in  a plan starting with these words says the same, so the modifier is not repeated
@@ -24,7 +24,8 @@ class Modifiers:
             if any(spec.get("unless") == other["name"] for other in found):
                 continue
             if "legal_in" in spec["when"]:
-                holds = not view.unknown and view.cards.keys() <= self.legal[spec["when"]["legal_in"]]
+                known = not view.unknown and not view.unknown_sideboard
+                holds = known and view.cards.keys() | view.sideboard <= self.legal[spec["when"]["legal_in"]]
             else:
                 holds = match(spec["when"], view, {}) is not None
             if holds:
