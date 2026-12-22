@@ -5,20 +5,28 @@
     "mech": ["Tinker", "Flamespitter", "Tank Regiment", "Bombardment", "Vaultkeeper", "Mimiron", "Unstable Prototype"],
     "companion": ["Talya Earthstrider", "Roam Free", "Spiritspeaker", "Migrating Elekk"],
     "dragon_support": ["Ebyssian", "Supply Run", "Stonetalon Striker", "Ebonscale Scout", "Carrier Whelp", "Darkscale Broodmother", "Petal Peddler"],
-    "face": ["Arcane Shot", "Quick Shot", "Precise Shot", "Wound Prey", "Rockskipper", "Quel'dorei Fletcher", "Reinforcement Rallier", "Confront the Tol'vir", "Smuggled Shovel", "Beast Tripwire", "Arcane Tripwire"]
+    "face": ["Arcane Shot", "Quick Shot", "Precise Shot", "Wound Prey", "Rockskipper", "Quel'dorei Fletcher", "Reinforcement Rallier", "Confront the Tol'vir", "Sizzling Cinder", "Smuggled Shovel", "Beast Tripwire", "Arcane Tripwire"],
+    "aggro": ["Sizzling Cinder", "Confront the Tol'vir", "Quel'dorei Fletcher", "Reinforcement Rallier"]
   },
   "rules": [
     {"id": "hunter-quest", "archetype": "Quest Hunter", "when": {"card": "The Food Chain"}},
+    {"id": "hunter-tick-tock", "archetype": "Tick Tock Hunter", "when": {"card": "Battle at the End Time"}, "note": "Второе задание класса, у него своё имя."},
     {"id": "hunter-imbue", "archetype": "Imbue Hunter", "when": {"count": {"keyword": "imbue"}, "min": 3}, "note": "Одна-две карты насыщения встречаются и в других колодах; от трёх это уже план. Выше Н'Зота: он бывает и здесь."},
     {"id": "hunter-cthun", "archetype": "C'Thun Hunter", "when": {"card": "C'Thun, Eye of the Empire"}},
     {"id": "hunter-companion", "archetype": "Companion Hunter", "when": {"group": "companion", "min": 3}, "note": "Пакет Тальи и спутников важнее Н'Зота и механизмов, поэтому правило стоит выше них."},
+    {"id": "hunter-dragon", "archetype": "Dragon Hunter", "when": {"group": "dragon_support", "min": 3}, "note": "Считаем карты поддержки драконов, а не самих драконов: драконов в колоде бывает мало. Выше Н'Зота: с ним и механизмами колода всё равно зовётся по драконам."},
     {"id": "hunter-nzoth-mech", "archetype": "N'Zoth Mech Hunter", "when": {"all": [{"card": "N'Zoth, Dream's End"}, {"group": "mech", "min": 3}]}, "note": "Н'Зот с пакетом механизмов. Mechacycle в группу не входит: его играет и обычный Н'Зот."},
     {"id": "hunter-nzoth", "archetype": "N'Zoth Hunter", "when": {"card": "N'Zoth, Dream's End"}, "note": "Н'Зот без пакета механизмов: план на предсмертных хрипах."},
     {"id": "hunter-mech", "archetype": "Mech Hunter", "when": {"group": "mech", "min": 3}, "note": "Тот же пакет механизмов, но без Н'Зота."},
-    {"id": "hunter-dragon", "archetype": "Dragon Hunter", "when": {"group": "dragon_support", "min": 3}, "note": "Считаем карты поддержки драконов, а не самих драконов: драконов в колоде бывает мало."},
+    {"id": "hunter-egg", "archetype": "Egg Hunter", "when": {"card": "The Egg of Khelos"}, "note": "Яйцо без Н'Зота."},
+    {"id": "hunter-deathrattle", "archetype": "Deathrattle Hunter", "when": {"all": [{"card": "Sewer Swimmer"}, {"count": {"keyword": "deathrattle", "type": "MINION"}, "min": 4}]}, "note": "Существа с предсмертным хрипом, но без Н'Зота."},
+    {"id": "hunter-mother", "archetype": "Mother Hunter", "when": {"card": "M.O.T.H.E.R."}, "note": "МАТРИАРХ бывает и у драконов, и у Н'Зота, поэтому правило ниже них."},
+    {"id": "hunter-ace", "archetype": "Ace Hunter", "when": {"all": [{"cards": ["Supreme Dinomancy", "Untimely Death"]}, {"group": "aggro", "min": 2}]}, "note": "Агрессия с диномантией; без неё это Face Hunter."},
+    {"id": "hunter-tripwire", "archetype": "Tripwire Hunter", "when": {"all": [{"cards": ["Beast Tripwire", "Arcane Tripwire"]}, {"group": "aggro", "max": 1}]}, "note": "Обе растяжки есть и в Face Hunter. Имя дают по ним, когда нет пакета дешёвой агрессии; выстрелы и лопата ничего не решают."},
     {"id": "hunter-contraband-face", "archetype": "Contraband Face Hunter", "when": {"all": [{"card": "King of the Underbelly"}, {"group": "face", "min": 5}]}, "note": "Та же агрессия, но с Королем Клоаки и его контрабандой в дополнительной колоде. В обычной Face Hunter его нет."},
     {"id": "hunter-face", "archetype": "Face Hunter", "when": {"group": "face", "min": 5}, "note": "Прямой урон и дешёвая агрессия."},
+    {"id": "hunter-magmaw", "archetype": "Magmaw Hunter", "when": {"card": "Magmaw"}, "note": "Магмарь есть в трети колод класса, почти всегда с механизмами. Имя даёт, только если другого плана нет."},
     {"id": "hunter-beast", "archetype": "Beast Hunter", "when": {"count": {"race": "BEAST"}, "min": 5}, "note": "Много зверей и ни одного из планов выше."},
-    {"id": "hunter-magmaw", "archetype": "Magmaw Hunter", "when": {"card": "Magmaw"}, "note": "Магмарь есть в трети колод класса, почти всегда с механизмами. Имя даёт, только если другого плана нет."}
+    {"id": "hunter-deios", "archetype": "Deios Hunter", "when": {"card": "Chrono-Lord Deios"}, "note": "Только если другого плана нет."}
   ]
 }

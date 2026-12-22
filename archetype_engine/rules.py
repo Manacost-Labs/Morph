@@ -8,7 +8,7 @@ from pathlib import Path
 from .cards import CardDB, DeckView
 
 SELECTORS = {"keyword", "race", "type", "school", "class", "min_cost", "max_cost"}
-OPS = {"card", "cards", "group", "sideboard", "count", "runes", "duplicates", "avg_cost", "all", "any", "not"}
+OPS = {"card", "cards", "group", "sideboard", "count", "runes", "duplicates", "size", "avg_cost", "all", "any", "not"}
 RUNES = ("blood", "frost", "unholy")
 
 
@@ -64,6 +64,8 @@ def match(cond: dict, view: DeckView, groups: dict) -> list[str] | None:
         return [] if all(have[k] == v for k, v in cond["runes"].items()) else None
     if "duplicates" in cond:
         return [] if _in_range(sum(n > 1 for n in view.copies.values()), cond["duplicates"]) else None
+    if "size" in cond:
+        return [] if _in_range(sum(view.copies.values()) + len(view.unknown), cond["size"]) else None
     if "avg_cost" in cond:
         total = sum(view.copies.values())
         mean = sum(view.cards[n].cost * k for n, k in view.copies.items()) / max(1, total)
@@ -106,7 +108,7 @@ def validate(cond, db: CardDB, groups: dict, where: str) -> None:
         _need_range(where, cond)
     elif op == "runes" and set(value) - set(RUNES):
         raise RuleError(f"{where}: bad runes {value}")
-    elif op in ("duplicates", "avg_cost"):
+    elif op in ("duplicates", "size", "avg_cost"):
         _need_range(where, value)
 
 

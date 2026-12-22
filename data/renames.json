@@ -1,0 +1,17 @@
+{
+  "note": "Прежние названия архетипов в источнике разметки. Замена принята, когда старое имя исчезло, а почти такие же поздние колоды носят новое.",
+  "drop_prefix": "^[BFU]{1,4} ",
+  "names": {
+    "BB Harold DK": "Harold Blood DK",
+    "BBB Harold DK": "Harold Blood DK",
+    "BBB Bwomsamdi DK": "Bwonsamdi DK",
+    "BUU Bwomsamdi DK": "Bwonsamdi DK",
+    "FFF Bwomsamdi DK": "Bwonsamdi DK",
+    "XL Rafaamlock": "Rafaamlock",
+    "Shredslock": "Zoolock",
+    "Egg Paladin": "Infinity Paladin",
+    "Ysera Rogue": "Mill Rogue",
+    "Ammunae Druid": "Deathrattle Druid",
+    "Ammunae N'Zoth Druid": "Deathrattle Druid"
+  }
+}

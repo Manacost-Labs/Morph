@@ -15,7 +15,7 @@ from .engine import Detector, Result
 from .review import identity
 from .rules import match
 
-SAME_GROUP = 0.55  # average similarity that keeps a deck in a group
+SAME_GROUP = 0.48  # average similarity that keeps a deck in a group
 CORE = 0.80        # share of the group's decks that must play a card for it to be a core card
 NEW_CORE = 0.10    # a core card is new when at most this share of the archetype's known decks play it
 MAX_DECKS = 5000   # newest decks to look at; grouping time grows with the square of their number
@@ -48,15 +48,15 @@ class Discovery:
     reason: str  # unfamiliar | variant
 
 
-def group_decks(detector: Detector, codes) -> tuple[list[Group], int]:
-    """Greedy average-link grouping within a class and within the engine's current answer."""
+def group_decks(detector: Detector, codes) -> list[Group]:
+    """Greedy average-link grouping within a class: decks with the same answer together, and besides
+    that all uncertain decks together, because a new archetype is often split between several old names."""
     groups: dict[tuple, list[Group]] = defaultdict(list)
-    unreadable, seen = 0, set()
+    seen = set()
     for code in list(codes)[-MAX_DECKS:]:
         try:
             view = detector.view_code(code)
         except DeckCodeError:
-            unreadable += 1
             continue
         if identity(view) in seen:
             continue
@@ -65,22 +65,29 @@ def group_decks(detector: Detector, codes) -> tuple[list[Group], int]:
         key = (view.deck.format, view.hero_class)
         if result.source == "outdated" or key not in detector.rulesets:
             continue
-        mine, best, best_score = bag(view), None, SAME_GROUP
-        for group in groups[key, result.archetype]:
-            score = sum(similarity(mine, other) for other in group.bags) / len(group.bags)
-            if score >= best_score:
-                best, best_score = group, score
-        if best is None:
-            best = Group(key)
-            groups[key, result.archetype].append(best)
-        best.decks.append((code, view, result))
-        best.bags.append(mine)
-    return [g for part in groups.values() for g in part], unreadable
+        _join(groups[key, "answer", result.archetype], key, code, view, result)
+        if result.needs_review:
+            _join(groups[key, "uncertain"], key, code, view, result)
+    return [group for part in groups.values() for group in part]
+
+
+def _join(groups: list[Group], key, code: str, view: DeckView, result: Result) -> None:
+    """Put the deck in the closest group, or start a new one."""
+    mine, best, best_score = bag(view), None, SAME_GROUP
+    for group in groups:
+        score = sum(similarity(mine, other) for other in group.bags) / len(group.bags)
+        if score >= best_score:
+            best, best_score = group, score
+    if best is None:
+        best = Group(key)
+        groups.append(best)
+    best.decks.append((code, view, result))
+    best.bags.append(mine)
 
 
 def discover(detector: Detector, codes, min_size: int = 4) -> list[Discovery]:
     found = []
-    for group in group_decks(detector, codes)[0]:
+    for group in group_decks(detector, codes):
         if len(group.decks) < min_size:
             continue
         new_core = group.core()
@@ -93,7 +100,14 @@ def discover(detector: Detector, codes, min_size: int = 4) -> list[Discovery]:
             found.append(Discovery(group, new_core, "unfamiliar"))
         elif len(new_core) >= MIN_NEW_CORE:
             found.append(Discovery(group, new_core, "variant"))
-    return sorted(found, key=lambda d: -len(d.group.decks))
+    found.sort(key=lambda d: -len(d.group.decks))
+    kept, shown = [], set()
+    for item in found:  # the same decks are shown once, in their largest group
+        codes_here = {code for code, _, _ in item.group.decks}
+        if len(codes_here & shown) < 0.5 * len(codes_here):
+            kept.append(item)
+            shown |= codes_here
+    return kept
 
 
 @dataclass
