@@ -1,6 +1,6 @@
 {
   "note": "Прежние названия архетипов в источнике разметки. Замена принята, когда старое имя исчезло, а почти такие же поздние колоды носят новое.",
-  "drop_prefix": "^[BFU]{1,4} ",
+  "drop_prefix": "^((XL|HL|STD) |(?!XL )[BFU]{1,5} )+",
   "names": {
     "BB Harold DK": "Harold Blood DK",
     "BBB Harold DK": "Harold Blood DK",
@@ -13,5 +13,23 @@
     "Ysera Rogue": "Mill Rogue",
     "Ammunae Druid": "Deathrattle Druid",
     "Ammunae N'Zoth Druid": "Deathrattle Druid"
-  }
+  },
+  "spelling": [
+    [
+      "Death Knight$",
+      "DK"
+    ],
+    [
+      "Demon Hunter$",
+      "DH"
+    ],
+    [
+      "^Rock 'n' Roll ",
+      "'n' Roll "
+    ],
+    [
+      "^Shudderwock ",
+      "Shudder "
+    ]
+  ]
 }

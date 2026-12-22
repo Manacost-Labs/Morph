@@ -36,18 +36,18 @@ class Corpus:
         self._profiles: dict[tuple, tuple[Counter, int]] = {}
 
     @classmethod
-    def load(cls, folder: Path, view, only_class: str | None = None) -> Corpus:
+    def load(cls, folder: Path, view, key, only_class: str | None = None) -> Corpus:
         corpus = cls()
         for path in sorted(folder.glob("*.jsonl")):
             with path.open(encoding="utf-8") as lines:
                 for line in lines:
                     row = json.loads(line)
                     if not only_class or row["class"] == only_class.upper():
-                        corpus.add(view(decode(row["code"])), row["archetype"], row["class"])
+                        deck = view(decode(row["code"]))
+                        corpus.add(deck, row["archetype"], key(deck))
         return corpus
 
-    def add(self, view: DeckView, archetype: str, hero_class: str | None = None) -> None:
-        key = (view.deck.format, hero_class or view.hero_class)
+    def add(self, view: DeckView, archetype: str, key: tuple[str, str]) -> None:
         self.decks[key].append(KnownDeck(archetype, view, bag(view)))
         self._profiles.pop((key, archetype), None)
 

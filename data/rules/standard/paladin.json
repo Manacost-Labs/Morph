@@ -17,7 +17,7 @@
     {"id": "paladin-nzoth", "archetype": "N'Zoth Paladin", "when": {"card": "N'Zoth, Dream's End"}},
     {"id": "paladin-finja", "archetype": "Finja Paladin", "when": {"card": "Finja, the Flying Star"}, "note": "Выше Holy и конца хода: Мурлиндзя даёт имя и при их пакетах. С заданием остаётся Quest, с Prize Vendor — Mill."},
     {"id": "paladin-end-of-turn", "archetype": "End of Turnadin", "when": {"group": "end_of_turn", "min": 3}, "note": "Тот же костяк бывает у чистого паладина, но здесь есть нейтральные карты."},
-    {"id": "paladin-dragon", "archetype": "Dragon Paladin", "when": {"count": {"race": "DRAGON"}, "min": 6}, "note": "Ниже конца хода: драконы бывают и там."},
+    {"id": "paladin-dragon", "archetype": "Dragon Paladin", "when": {"count": {"race": "DRAGON"}, "min": 5}, "note": "Ниже конца хода: драконы бывают и там."},
     {"id": "paladin-peddler", "archetype": "Peddler Paladin", "when": {"sideboard": "Petal Peddler"}, "note": "Беатрикс призывает Petal Peddler. Ниже конца хода: она встречается и там."},
     {"id": "paladin-dude", "archetype": "Dude Paladin", "when": {"group": "dudes", "min": 3}, "note": "Рекруты Серебряной Длани и усиления для них. Одна Muster for Battle плана ещё не даёт."},
     {"id": "paladin-holy", "archetype": "Holy Paladin", "when": {"card": "Oathbinder's Aura"}, "note": "Выше Аур: с Oathbinder's Aura колода остаётся Holy даже при Гелбине."},

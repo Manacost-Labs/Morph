@@ -5,7 +5,7 @@ inspect_decks.py ROGUE "Mill Rogue"         cards typical for it and rare elsewh
 inspect_decks.py ROGUE "A" --vs "B"         the same, compared with one other archetype
 inspect_decks.py ROGUE --card "Aya, ..."    how archetypes split among decks with these cards (repeatable)
 inspect_decks.py ROGUE --info "Aya, ..."    card details: keywords, races, cost
-Add --all to include old decks (default: recent only).
+Add --format wild for Wild. Add --all to include old decks (default: recent only).
 """
 import argparse
 import json
@@ -21,6 +21,7 @@ from archetype_engine.engine import Detector  # noqa: E402
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("cls")
 ap.add_argument("archetype", nargs="?")
+ap.add_argument("--format", default="standard", choices=("standard", "wild"))
 ap.add_argument("--vs")
 ap.add_argument("--card", action="append", default=[])
 ap.add_argument("--info")
@@ -34,7 +35,10 @@ rows, dates = [], defaultdict(set)
 for line in (x for p in sorted((ROOT / "data/decks").glob("*.jsonl")) for x in open(p, encoding="utf-8")):
     r = json.loads(line)
     if r["class"] == args.cls.upper() and (args.all or r["recent"]):
-        rows.append((r["archetype"], det.view(decode(r["code"]))))
+        view = det.view(decode(r["code"]))
+        if det.key(view)[0] != args.format:
+            continue
+        rows.append((r["archetype"], view))
         dates[r["archetype"]].update({r["month"]} if "month" in r else ())
 if args.card:
     rows = [r for r in rows if all(c in r[1].cards for c in args.card)]

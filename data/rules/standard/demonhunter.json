@@ -27,7 +27,7 @@
     {"id": "dh-void", "archetype": "Void DH", "when": {"cards": ["Irida Sinseeker", "Cosmic Manifestations"]},
      "note": "Выше Н'Зота: Ирида вместе с Cosmic Manifestations важнее для названия. Одна Ирида с Н'Зотом остаётся N'Zoth DH"},
     {"id": "dh-nzoth", "archetype": "N'Zoth DH", "when": {"card": "N'Zoth, Dream's End"}},
-    {"id": "dh-demon", "archetype": "Demon DH", "when": {"count": {"race": "DEMON"}, "min": 5}},
+    {"id": "dh-demon", "archetype": "Demon DH", "when": {"count": {"race": "DEMON"}, "min": 4}},
     {"id": "dh-beast", "archetype": "Beast DH", "when": {"count": {"race": "BEAST"}, "min": 5}},
     {"id": "dh-toru", "archetype": "Toru DH", "when": {"card": "Entomologist Toru"}},
     {"id": "dh-yogg", "archetype": "Yogg DH", "when": {"all": [{"card": "Mastermind Yogg-Saron"}, {"not": {"card": "Broxigar"}}]},

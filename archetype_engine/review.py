@@ -39,9 +39,9 @@ def identity(view: DeckView) -> tuple:
 
 
 class ReviewQueue:
-    def __init__(self, path: Path, views):
+    def __init__(self, path: Path, views, formats=("standard", "wild")):
         """`views` turns a code into a DeckView, or None when the code is unreadable."""
-        self.path, self.views = path, views
+        self.path, self.views, self.formats = path, views, formats
         self.counts: Counter[str] = Counter()
         self._load()
 
@@ -55,7 +55,7 @@ class ReviewQueue:
                     self.seen.add(hash(identity(view)))
 
     def add(self, code: str, view: DeckView, guess: str | None) -> None:
-        if view.deck.format != "standard" or sum(view.copies.values()) + len(view.unknown) not in DECK_SIZES:
+        if view.deck.format not in self.formats or sum(view.copies.values()) + len(view.unknown) not in DECK_SIZES:
             return
         try:
             size = self.path.stat().st_size if self.path.exists() else 0

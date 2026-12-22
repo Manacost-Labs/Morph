@@ -17,14 +17,17 @@
     {"id": "shaman-quest", "archetype": "Quest Shaman", "when": {"card": "Spirit of the Mountain"}},
     {"id": "shaman-imbue", "archetype": "Imbue Shaman", "when": {"count": {"keyword": "imbue"}, "min": 4},
      "note": "Насыщение задаёт план даже рядом с полным пакетом глашатаев; в обычном Гарольде карт насыщения нет"},
+    {"id": "shaman-cthun-masochist", "archetype": "C'Thun Shaman", "when": {"cards": ["C'Thun, Eye of the Empire", "Lightning Rod"]}, "note": "С К'Туном урон по себе только подспорье"},
     {"id": "shaman-masochist", "archetype": "Masochist Shaman", "when": {"group": "self_damage"},
      "note": "Урон по своим существам. Выше Гарольда: глашатаи и Мурадин здесь только поддержка, в Гарольде пара этих карт - редкость"},
     {"id": "shaman-harold", "archetype": "Harold Shaman", "when": {"count": {"keyword": "herald"}, "min": 3},
      "note": "Пакет глашатаев важнее К'Туна; у шамана на К'Туне карт глашатая не больше двух"},
     {"id": "shaman-harold-alakir", "archetype": "Harold Shaman", "when": {"all": [{"card": "Al'Akir, Lord of Storms"}, {"count": {"keyword": "herald"}, "min": 2}]},
      "note": "Малый пакет глашатаев с Ал'акиром. Выше К'Туна и элементалей: Гарольд бывает и в колоде почти из одних элементалей"},
+    {"id": "shaman-imbue-small", "archetype": "Imbue Shaman", "when": {"count": {"keyword": "imbue"}, "min": 3},
+     "note": "Три карты насыщения: план, если рядом нет пакета глашатаев"},
     {"id": "shaman-cthun", "archetype": "C'Thun Shaman", "when": {"card": "C'Thun, Eye of the Empire"}},
-    {"id": "shaman-overload", "archetype": "Overload Shaman", "when": {"count": {"keyword": "overload"}, "min": 8}},
+    {"id": "shaman-overload", "archetype": "Overload Shaman", "when": {"count": {"keyword": "overload"}, "min": 6}},
     {"id": "shaman-murloc", "archetype": "Murloc Shaman", "when": {"count": {"race": "MURLOC"}, "min": 5}},
     {"id": "shaman-neptulon", "archetype": "Neptulon Shaman", "when": {"card": "Neptulon, Lord of Tides"},
      "note": "Выше элементалей: Нептулон стоит в такой же оболочке"},
@@ -32,6 +35,10 @@
      "note": "Урон от заклинаний; две такие карты бывают и в радужной колоде"},
     {"id": "shaman-elemental", "archetype": "Elemental Shaman", "when": {"count": {"race": "ELEMENTAL"}, "min": 7}},
     {"id": "shaman-rainbow", "archetype": "Rainbow Shaman", "when": {"all": [{"count": {"school": "FIRE"}, "min": 1}, {"count": {"school": "FROST"}, "min": 1}, {"count": {"school": "NATURE"}, "min": 1}, {"count": {"school": "SHADOW"}, "min": 1}]},
-     "note": "Заклинания всех четырёх школ без К'Туна и другого плана"}
+     "note": "Заклинания всех четырёх школ без К'Туна и другого плана"},
+    {"id": "shaman-securitybot", "archetype": "Securitybot Shaman", "when": {"cards": ["Hijacked Securitybot", "Ceremonial Clash"]},
+     "note": "Охранобот и перегрузка, когда другого плана нет"},
+    {"id": "shaman-elemental-small", "archetype": "Elemental Shaman", "when": {"count": {"race": "ELEMENTAL"}, "min": 5},
+     "note": "Пять-шесть элементалей, когда другого плана нет"}
   ]
 }

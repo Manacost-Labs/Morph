@@ -30,7 +30,7 @@ class Group:
 
     @property
     def answer(self) -> str | None:
-        return Counter(r.archetype for _, _, r in self.decks).most_common(1)[0][0]
+        return Counter(r.plan for _, _, r in self.decks).most_common(1)[0][0]
 
     @property
     def unsure(self) -> float:
@@ -62,10 +62,10 @@ def group_decks(detector: Detector, codes) -> list[Group]:
             continue
         seen.add(identity(view))
         result = detector.detect_view(view)
-        key = (view.deck.format, view.hero_class)
+        key = detector.key(view)
         if result.source == "outdated" or key not in detector.rulesets:
             continue
-        _join(groups[key, "answer", result.archetype], key, code, view, result)
+        _join(groups[key, "answer", result.plan], key, code, view, result)
         if result.needs_review:
             _join(groups[key, "uncertain"], key, code, view, result)
     return [group for part in groups.values() for group in part]

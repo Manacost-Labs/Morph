@@ -17,6 +17,7 @@ from archetype_engine.engine import Detector  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--class", dest="cls")
+ap.add_argument("--format", default="standard", choices=("standard", "wild"), help="whose rules to score")
 ap.add_argument("--decks", nargs="+", type=Path, default=sorted((ROOT / "data/decks").glob("*.jsonl")))
 ap.add_argument("--errors", type=int, default=0, help="print this many wrong decks")
 ap.add_argument("--full", action="store_true")
@@ -25,17 +26,18 @@ args = ap.parse_args()
 det = Detector(similar=args.full, only_class=args.cls)
 rows = [json.loads(line) for path in args.decks for line in open(path, encoding="utf-8")]
 rows = [r for r in rows if not args.cls or r["class"] == args.cls.upper()]
+rows = [r for r in rows if det.key(det.view_code(r["code"]))[0] == args.format]
 known = det.known.decks
 stats, trust = defaultdict(Counter), defaultdict(Counter)
 known = {key: list(decks) for key, decks in known.items()}
 confusion, per_rule, wrong, recall = Counter(), defaultdict(Counter), [], defaultdict(Counter)
 for r in rows:
     if args.full:
-        key = ("standard", r["class"])
+        key = (args.format, r["class"])
         mine = bag(det.view(decode(r["code"])))
         det.known.decks[key] = [k for k in known[key] if k.bag != mine]
     res = det.detect(r["code"])
-    outcome = "ok" if res.archetype == r["archetype"] else "none" if res.archetype is None else "wrong"
+    outcome = "ok" if res.plan == r["archetype"] else "none" if res.archetype is None else "wrong"
     if r["recent"]:
         recall[r["class"], r["archetype"]][outcome] += 1
         trust[res.confidence][outcome] += 1
@@ -48,7 +50,7 @@ for r in rows:
     if res.rule:
         per_rule[res.rule][outcome] += 1
     if outcome != "ok":
-        confusion[r["archetype"], res.archetype, res.rule, r["recent"]] += 1
+        confusion[r["archetype"], res.plan, res.rule, r["recent"]] += 1
         wrong.append((r, res))
 
 print(f"{'class':12} {'recent':>7} {'ok':>7} {'wrong':>6} {'none':>6} {'by games':>9}   {'all':>6} {'ok':>7}")
@@ -70,12 +72,12 @@ if args.cls:
         print(f"  {'recent' if recent else 'old   '} {n:4}  {want} -> {got} ({rule})")
     print("\nrules (ok/wrong on all decks)")
     for hc, rs in det.rulesets.items():
-        if hc[1] == args.cls.upper():
+        if hc == (args.format, args.cls.upper()):
             for rule in rs.rules:
                 c = per_rule[rule.id]
                 print(f"  {c['ok']:5} {c['wrong']:4}  {rule.id} -> {rule.archetype}")
 wrong.sort(key=lambda w: (-w[0]["recent"], -w[0]["games"]))
 for r, res in wrong[: args.errors]:
     view = det.view(decode(r["code"]))
-    print(f"\n{r['archetype']} -> {res.archetype} ({res.rule}) recent={r['recent']} games={r['games']}\n  {r['code']}\n  "
+    print(f"\n{r['archetype']} -> {res.plan} ({res.rule}) recent={r['recent']} games={r['games']}\n  {r['code']}\n  "
           + ", ".join(f"{n}x{c}" if c > 1 else n for n, c in view.copies.items()))

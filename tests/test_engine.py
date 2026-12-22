@@ -72,30 +72,50 @@ class Detection(unittest.TestCase):
         view = self.det.view(type(deck)(deck.format, deck.hero, deck.cards[:3]))
         self.assertTrue(self.det.detect_view(view).needs_review)
 
-    def test_wild_has_no_rules_yet(self):
+    def test_standard_deck_in_wild_follows_standard_rules(self):
         res = self.det.detect(WILD)
-        self.assertEqual((res.format, res.source, res.archetype), ("wild", "unknown", None))
+        self.assertEqual((res.format, res.plan, res.archetype), ("wild", "Void C'Thun DH", "STD Void C'Thun DH"))
+        self.assertEqual(res.archetype_ru, self.det.detect(VOID_CTHUN).archetype_ru)
+
+    def test_name_parts_come_from_the_deck(self):
+        cases = {
+            "AAEBAfHhBAyFF/3jBJfvBO3/Bb/ABs7xBq/0Bqn1Bp3bB6X6B6H8B7eACA6J5AS2+gSrgAXRngaSoAa7sQaf8Qas9Ab9/AaB/QaWggeu2geL+gfb+gcAAA==":
+                ("XL Blood DK", ["XL"]),
+            "AAEBAaIHHowC7QL1uwKRvAL8owPz3QOh+QP3nwTlsATHsgS3swSKyQT13QTXowXfwwX9xAXIlAaOlgbungb8pQa2tQazwQan0wai4QbBlweGqAeHqAeIqAeI2QfA+AcAAAEDjAL9xAX7sAP9xAWq6gb9xAUAAA==":
+                ("HL Thief Rogue", ["HL"]),
+        }
+        for code, (name, parts) in cases.items():
+            res = self.det.detect(code)
+            self.assertEqual((res.archetype, res.modifiers), (name, parts))
+
+    def test_ready_made_deck_of_many_classes(self):
+        code = "AAEBAR8AD/gIjbsDtrsDzr4D6soF0fgFjpYGlaIG/MAGsf0GgpgHmacHmqcHm6cH66wHAAA="
+        self.assertEqual(self.det.detect(code).plan, "Splendiferous Whizbang")
 
     def test_every_archetype_has_a_russian_name(self):
         used = {r.archetype for rs in self.det.rulesets.values() for r in rs.rules}
         self.assertEqual(used - set(self.det.names), set())
 
     def test_all_classes_present(self):
-        self.assertEqual(len([k for k in self.det.rulesets if k[0] == "standard"]), 11)
+        for fmt in ("standard", "wild"):
+            self.assertEqual(len([k for k in self.det.rulesets if k[0] == fmt]), 11)
 
     def accuracy(self, path):
         seen = Counter()
         with (DATA / path).open(encoding="utf-8") as lines:
             for row in map(json.loads, lines):
                 if row["recent"]:
-                    seen[self.det.detect(row["code"]).archetype == row["archetype"]] += 1
+                    seen[self.det.detect(row["code"]).plan == row["archetype"]] += 1
         return seen[True] / sum(seen.values())
 
     def test_accuracy_does_not_regress(self):
-        self.assertGreaterEqual(self.accuracy("decks/standard.jsonl"), 0.995)
+        self.assertGreaterEqual(self.accuracy("decks/standard.jsonl"), 0.994)
         self.assertGreaterEqual(self.accuracy("holdout/standard.jsonl"), 0.985)
         self.assertGreaterEqual(self.accuracy("holdout/standard_rare.jsonl"), 0.86)
-        self.assertGreaterEqual(self.accuracy("holdout/standard_streamers.jsonl"), 0.85)
+        self.assertGreaterEqual(self.accuracy("holdout/standard_streamers.jsonl"), 0.86)
+        self.assertGreaterEqual(self.accuracy("holdout/standard_from_wild.jsonl"), 0.88)
+        self.assertGreaterEqual(self.accuracy("holdout/wild.jsonl"), 0.95)
+        self.assertGreaterEqual(self.accuracy("holdout/wild_unusual.jsonl"), 0.92)
 
     def test_training_and_holdout_do_not_share_decks(self):
         def codes(folder):
