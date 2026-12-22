@@ -8,7 +8,7 @@ finish() { status=$?; [ $status = 0 ] || compose logs --tail 50; compose down -v
 trap finish EXIT
 
 KNOWN='AAECAea5AwSongbDgweD2gfziQgN4fgF0J4G3v8G/oMHqocHtpcHzpsHm7AHlb8Ht+EH1+kHvoEI+4kIAAA='
-STRANGE='AAECAf0GBJagBKqtB8eyB+35Bw2rnwS9nwSe1ATTngbiiQfFkgfOmweTvgf2wQeM2QeX8QeF9gep+AcAAA=='
+STRANGE='AAECAf0GAA/Htged8gbOoQSzlgTnmwe8mgfQmweRsQfuBpvyBsnHAu/BB/GsB/eBB/WwBwA='  # random cards nobody plays: stays unfamiliar
 ask() { curl -fsS -G "http://127.0.0.1:$MORPH_PORT/detect" --data-urlencode "code=$1"; }
 wait_for() {  # retry a check for 15 seconds: the service notices new knowledge within 5
   for _ in $(seq 15); do if ask "$STRANGE" | grep -q "$1"; then return; fi; sleep 1; done
@@ -30,7 +30,7 @@ compose exec -T morph python -m archetype_engine discover /state/queue.jsonl
 step "learns without a restart"
 compose exec -T morph sh -c 'cat > /state/proposals.json' <<JSON
 [{"class": "WARLOCK", "format": "standard", "decks": ["$STRANGE"], "suggested_ru": "Проверка Чернокнижник",
-  "rules": [{"cards": ["Zakajz the Corruptor", "RAFAAM LADDER!!", "Bloatray"]}]}]
+  "rules": [{"cards": ["Circadiamancer", "Evasive Wyrm", "Mad Bomber"]}]}]
 JSON
 compose exec -T morph python -m archetype_engine accept 1 --name "Smoke Warlock"
 wait_for '"archetype": "Smoke Warlock"'
