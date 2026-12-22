@@ -5,15 +5,26 @@
   "AYAYA Rogue": {
     "ru": "Айя Разбойник"
   },
+  "Ace Hunter": {
+    "proposed": true,
+    "ru": "Фейс Охотник с Высшей диномантией"
+  },
+  "Aggro DK": {
+    "proposed": true,
+    "ru": "Агро Рыцарь смерти"
+  },
   "Aggro Paladin": {
     "ru": "Агро Паладин"
   },
-  "Ammunae N'Zoth Druid": {
-    "proposed": true,
-    "ru": "Аммунаэ Н'Зот Друид"
-  },
   "Animancer Warlock": {
     "ru": "Анимант Чернокнижник"
+  },
+  "Arcane Mage": {
+    "ru": "Аркан Маг"
+  },
+  "Archmage DH": {
+    "proposed": true,
+    "ru": "Охотник на демонов с Пленным верховным магом"
   },
   "Archmage Paladin": {
     "ru": "Чистый Паладин"
@@ -26,6 +37,14 @@
   },
   "Attack Druid": {
     "ru": "Друид на атаке"
+  },
+  "Auctioneer Mage": {
+    "proposed": true,
+    "ru": "Маг на подготовке с Аукционистом"
+  },
+  "Auctioneer Priest": {
+    "proposed": true,
+    "ru": "Жрец с Аукционистом"
   },
   "Aura Paladin": {
     "ru": "Аура Паладин"
@@ -40,11 +59,19 @@
   "Beast Attack Druid": {
     "ru": "Бист Друид на атаке"
   },
+  "Beast DH": {
+    "proposed": true,
+    "ru": "Бист Охотник на демонов"
+  },
   "Beast Druid": {
     "ru": "Друид на зверях"
   },
   "Beast Hunter": {
     "ru": "Бист Охотник"
+  },
+  "Beast Priest": {
+    "proposed": true,
+    "ru": "Бист Жрец"
   },
   "Big Spell Mage": {
     "ru": "Биг Спелл Маг"
@@ -67,6 +94,10 @@
   "Burn Warrior": {
     "ru": "Берн Воин"
   },
+  "Bwonsamdi DK": {
+    "proposed": true,
+    "ru": "Бвонсамди Рыцарь смерти"
+  },
   "C'Thun DH": {
     "ru": "К'Тун Охотник на демонов"
   },
@@ -85,6 +116,9 @@
   },
   "C'Thun Priest": {
     "ru": "К'Тун Жрец"
+  },
+  "C'Thun Quest Priest": {
+    "ru": "К'Тун Квест Жрец"
   },
   "C'Thun Rogue": {
     "ru": "К'Тун Разбойник"
@@ -120,6 +154,21 @@
   "Deathrattle Druid": {
     "ru": "Друид на предсмертных хрипах"
   },
+  "Deathrattle Hunter": {
+    "proposed": true,
+    "ru": "Охотник на предсмертных хрипах"
+  },
+  "Deios DK": {
+    "proposed": true,
+    "ru": "Дейос Рыцарь смерти"
+  },
+  "Deios Druid": {
+    "ru": "Дейос Друид"
+  },
+  "Deios Hunter": {
+    "proposed": true,
+    "ru": "Дейос Охотник"
+  },
   "Deios Mage": {
     "ru": "Дейос Маг",
     "proposed": true
@@ -130,6 +179,10 @@
   },
   "Deios Priest": {
     "ru": "Дейос Жрец"
+  },
+  "Deios Warrior": {
+    "proposed": true,
+    "ru": "Дейос Воин"
   },
   "Demon DH": {
     "ru": "Демон ДХ"
@@ -144,8 +197,16 @@
     "proposed": true,
     "ru": "Дракон Маг"
   },
+  "Dragon Paladin": {
+    "proposed": true,
+    "ru": "Дракон Паладин"
+  },
   "Dragon Pirate Warrior": {
     "ru": "Дракон Пират Воин"
+  },
+  "Dragon Priest": {
+    "proposed": true,
+    "ru": "Дракон Жрец"
   },
   "Dragon Warlock": {
     "proposed": true,
@@ -162,6 +223,14 @@
   },
   "Egg DK": {
     "ru": "Кхелос Рыцарь Смерти"
+  },
+  "Egg Druid": {
+    "proposed": true,
+    "ru": "Кхелос Друид"
+  },
+  "Egg Hunter": {
+    "proposed": true,
+    "ru": "Кхелос Охотник"
   },
   "Egg Priest": {
     "ru": "Кхелос Жрец"
@@ -208,6 +277,10 @@
   "Handbuff Paladin": {
     "ru": "Хэндбафф Паладин"
   },
+  "Handbuff Priest": {
+    "proposed": true,
+    "ru": "Хэндбафф Жрец"
+  },
   "Harold Blood DK": {
     "ru": "ДК Крови на возвещении"
   },
@@ -225,6 +298,10 @@
   },
   "Harold Egglock": {
     "ru": "Кхелос Чернокнижник на возвещении"
+  },
+  "Harold Piglock": {
+    "proposed": true,
+    "ru": "Чернокнижник на возвещении с Расхождением"
   },
   "Harold Rogue": {
     "ru": "Разбойник на возвещении"
@@ -246,6 +323,10 @@
   },
   "Holy Paladin": {
     "ru": "Паладин Света"
+  },
+  "Hostage Druid": {
+    "proposed": true,
+    "ru": "Дракон Контроль Друид"
   },
   "Hybrid Warrior": {
     "ru": "Гибрид Воин"
@@ -277,6 +358,9 @@
   "Imbue Shaman": {
     "ru": "Шаман на силе героя"
   },
+  "Impformant Warlock": {
+    "ru": "Бесолок"
+  },
   "Infinity Paladin": {
     "ru": "ОТК Паладин Бесконечности"
   },
@@ -298,6 +382,10 @@
   "Magmaw Hunter": {
     "proposed": true,
     "ru": "Магмарь Охотник"
+  },
+  "Maiev Paladin": {
+    "proposed": true,
+    "ru": "Майев Паладин"
   },
   "Manastorm Mage": {
     "ru": "Манашторм Маг"
@@ -323,6 +411,14 @@
   "Morchie Rogue": {
     "ru": "Морхи Разбойник"
   },
+  "Mother Hunter": {
+    "proposed": true,
+    "ru": "МАТРИАРХ Охотник"
+  },
+  "Mug Quest Shaman": {
+    "proposed": true,
+    "ru": "Граб Квест Шаман"
+  },
   "Mug Shaman": {
     "ru": "Граб Шаман"
   },
@@ -346,6 +442,9 @@
   },
   "N'Zoth Hunter": {
     "ru": "Н'Зот Охотник"
+  },
+  "N'Zoth Mage": {
+    "ru": "Н'Зот Маг"
   },
   "N'Zoth Mech Hunter": {
     "ru": "Н'Зот Мех Охотник"
@@ -374,6 +473,13 @@
   "Overload Shaman": {
     "ru": "Шаман на перегрузке"
   },
+  "Patron Warrior": {
+    "ru": "Патрон Воин"
+  },
+  "Peddler Paladin": {
+    "proposed": true,
+    "ru": "Паладин с Продавцом лепестков"
+  },
   "Piglock": {
     "ru": "Чернокнижник с Расхождением"
   },
@@ -382,6 +488,9 @@
   },
   "Plague DK": {
     "ru": "Чумный Рыцарь Смерти"
+  },
+  "Prepared Mage": {
+    "ru": "Маг на подготовке"
   },
   "Pure Paladin": {
     "ru": "Чистый Паладин"
@@ -425,6 +534,9 @@
   "Rainbow DK": {
     "ru": "Радужный Рыцарь Смерти"
   },
+  "Rainbow Shaman": {
+    "ru": "Радужный Шаман"
+  },
   "Raza DH": {
     "ru": "Раза Охотник на демонов"
   },
@@ -440,6 +552,10 @@
   "Sneaky AYAYA Rogue": {
     "ru": "Айя Матиас Разбойник",
     "proposed": true
+  },
+  "Sneaky Burn Rogue": {
+    "proposed": true,
+    "ru": "Матиас Агро Разбойник"
   },
   "Sneaky Harold Rogue": {
     "ru": "Матиас Разбойник на возвещении"
@@ -471,8 +587,21 @@
   "Thief Rogue": {
     "ru": "Разбойник на воровстве"
   },
+  "Tick Tock Hunter": {
+    "ru": "Тик-Так Охотник"
+  },
+  "Tick Tock Warlock": {
+    "ru": "Тик-Ток Чернокнижник"
+  },
+  "Token Druid": {
+    "ru": "Токен Друид"
+  },
   "Toki Mage": {
     "ru": "Токи Маг"
+  },
+  "Toru DH": {
+    "proposed": true,
+    "ru": "Тору Охотник на демонов"
   },
   "Treant Druid": {
     "ru": "Друид на древнях"
@@ -492,6 +621,9 @@
   "Unholy N'Zoth DK": {
     "ru": "Н'Зот Анхоли Рыцарь Смерти"
   },
+  "Vanessa Rogue": {
+    "ru": "Ванесса Разбойник"
+  },
   "Void C'Thun DH": {
     "ru": "К'Тун Охотник на демонов Бездны"
   },
@@ -504,14 +636,28 @@
   "Vyranoth DK": {
     "ru": "Виранот Рыцарь смерти"
   },
+  "Vyranoth Mage": {
+    "proposed": true,
+    "ru": "Виранот Маг"
+  },
   "Wallow Warlock": {
     "ru": "Чернокнижник на темных дарах"
   },
   "Weapon Rogue": {
     "ru": "Разбойник на оружии"
   },
+  "Wilted Priest": {
+    "ru": "ОТК Жрец"
+  },
+  "XL Murloc Warlock": {
+    "proposed": true,
+    "ru": "Мурлок Чернокнижник на 40 карт"
+  },
   "Y'Shaarj Druid": {
     "ru": "И'Шарадж Друид"
+  },
+  "Y'Shaarj Mage": {
+    "ru": "И'Шарадж Маг"
   },
   "Y'Shaarj Paladin": {
     "ru": "И'Шарадж Паладин"
@@ -540,13 +686,34 @@
   "Yogg Warrior": {
     "ru": "Йогг-Сарон Воин"
   },
+  "Ysondre Warrior": {
+    "ru": "Исондра Воин"
+  },
   "Zee C'Thun Shaman": {
     "ru": "Зи К'Тун Шаман"
+  },
+  "Zee Quest Shaman": {
+    "ru": "Зи Квест Шаман"
   },
   "Zee Shaman": {
     "ru": "Зи Шаман"
   },
   "Zoolock": {
     "ru": "Зоолок"
+  },
+  "Zuramat DK": {
+    "proposed": true,
+    "ru": "Зурамат Рыцарь смерти"
+  },
+  "Zuramat Druid": {
+    "proposed": true,
+    "ru": "Зурамат Друид"
+  },
+  "Zuramat Warlock": {
+    "ru": "Зурамат Чернокнижник"
+  },
+  "Zuramat Warrior": {
+    "proposed": true,
+    "ru": "Зурамат Воин"
   }
 }

@@ -99,8 +99,8 @@
 {"code": "AAECAR8Mw4MHgpgHmacHmqcHm6cH9KoHmbEHrtgHhOkHzf0H0f0Hi4YICdOeBuL6BuT6Bu2sB7TAB6zYB9faB9PbB9fbBwABA6D7Bq7YB7H9Bq7YB4OEB67YBwAA", "class": "HUNTER", "archetype": "Mother Hunter", "games": 0, "recent": true}
 {"code": "AAECAR8Mw4MHgpgHmacHmqcHm6cH9KoHmbEHrtgHhOkHzf0H0f0Hi4YICdOeBuL6BuT6Bu2sB7TAB6zYB9faB9PbB9fbBwAA", "class": "HUNTER", "archetype": "Mother Hunter", "games": 0, "recent": true}
 {"code": "AAECAf0EBOSyB5HbB9jwB/OJCA2zhwf7ngfopQeLsQeGxAeSxAesxget2gfX6Qfh9geAgQj7iQi/jAgAAA==", "class": "MAGE", "archetype": "C'Thun Mage", "games": 0, "recent": true}
-{"code": "AAECAZICDq6fBNGeBqn1BoiDB8ODB7aUB4eWB5CXB4KYB/ewB76yB+XEB7L2B+yACAiHnAfZngeBrge4sgfXwAffwAfZxAeT8QcAAA==", "class": "DRUID", "archetype": "Ammunae Druid", "games": 107, "recent": true}
-{"code": "AAECAZICCqn1BqGBB8ODB6+HB/WYB7qvB5mxB7L2B5H3B4uGCAqunwTZngeQqweqrwfosQe+sgfXwAeT8Qfl9geYnggAAA==", "class": "DRUID", "archetype": "Ammunae Druid", "games": 51, "recent": true}
+{"code": "AAECAZICDq6fBNGeBqn1BoiDB8ODB7aUB4eWB5CXB4KYB/ewB76yB+XEB7L2B+yACAiHnAfZngeBrge4sgfXwAffwAfZxAeT8QcAAA==", "class": "DRUID", "archetype": "Deathrattle Druid", "games": 107, "recent": true, "was": "Ammunae Druid"}
+{"code": "AAECAZICCqn1BqGBB8ODB6+HB/WYB7qvB5mxB7L2B5H3B4uGCAqunwTZngeQqweqrwfosQe+sgfXwAeT8Qfl9geYnggAAA==", "class": "DRUID", "archetype": "Deathrattle Druid", "games": 51, "recent": true, "was": "Ammunae Druid"}
 {"code": "AAECAaIHCNmiBvWYB4aoB4eoB4ioB5mxB4jZB4TpBwv3nwTO/gbBlwfonge2sge0wQfL1QeR2QeN2gfO4AfP4AcAAA==", "class": "ROGUE", "archetype": "Mother Rogue", "games": 78, "recent": true}
 {"code": "AAECAR8ImacHmqcHm6cHmbEHxbEHrtgH1toHhOkHC6mfBNyeB+6fB5anB7TAB9HAB97EB+7XB9faB9vaB9bbBwABA5iNB67YB7qVB67YB5HxB67YBwAA", "class": "HUNTER", "archetype": "Deathrattle Hunter", "games": 58, "recent": true}
 {"code": "AAECAQcIi6AE0Z4GpP0GzI8H0pcH9ZgHhJ0H9KoHC47UBOPmBqf8Bqn8Bqr8BsP8BsSBB5iwB4+xB7jZB6bgBwAA", "class": "WARRIOR", "archetype": "Ysondre Warrior", "games": 56, "recent": true}

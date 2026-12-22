@@ -3,22 +3,29 @@
   "format": "standard",
   "groups": {
     "leyline": ["The Arcanomicon", "Bursting Leyline", "Ley Walker", "Crystallized Leyline", "Surge Needle", "Mystic Runesaber", "Leyline Nexus"],
-    "summoner": ["Constellar's Calling", "Khadgar", "Isiset", "Code Violet"],
-    "burn": ["Contraband Wands", "Scorching Winds", "Violet Spellwing", "Tunneling Geomancer", "Time-Twisted Seer", "Spellweaver's Brilliance", "Story of the Waygate", "Smoldering Grove", "Arcane Barrage", "Arcane Flow", "Archmage Kalec"]
+    "summoner": ["Constellar's Calling", "Khadgar", "Isiset", "Code Violet", "Foreboding Freeze", "Icebelt Magi", "Spellweaver's Brilliance"],
+    "burn": ["Contraband Wands", "Scorching Winds", "Violet Spellwing", "Tunneling Geomancer", "Time-Twisted Seer", "Spellweaver's Brilliance", "Story of the Waygate", "Arcane Barrage", "Arcane Flow", "Archmage Kalec"]
   },
   "rules": [
     {"id": "mage-quest", "archetype": "Quest Mage", "when": {"card": "The Forbidden Sequence"}, "note": "Задание важнее любых других пакетов, включая силовые линии."},
+    {"id": "mage-imbue", "archetype": "Imbue Mage", "when": {"count": {"keyword": "imbue"}, "min": 4}},
+    {"id": "mage-elemental", "archetype": "Elemental Mage", "when": {"count": {"race": "ELEMENTAL"}, "min": 7}, "note": "В Burn Mage и Big Spell Mage бывает до шести разных элементалей."},
+    {"id": "mage-big-spell", "archetype": "Big Spell Mage", "when": {"card": "Spire Security"}, "note": "Spire Security играют и в насыщении, и с элементалями, поэтому ниже них. Выше остальных: Кадгар, Изисет, Токи и Й'Шарадж встречаются и здесь."},
     {"id": "mage-leyline", "archetype": "Leyline Mage", "when": {"group": "leyline", "min": 3}, "note": "Выше призыва и урона: их карты часто дополняют силовые линии."},
-    {"id": "mage-imbue", "archetype": "Imbue Mage", "when": {"count": {"keyword": "imbue"}, "min": 3}},
-    {"id": "mage-deios", "archetype": "Deios Mage", "when": {"card": "Chrono-Lord Deios"}, "note": "Выше драконов: их здесь набирается пять, но имя даёт Дейос. Ниже насыщения: там он только добавка."},
+    {"id": "mage-deios", "archetype": "Deios Mage", "when": {"all": [{"card": "Chrono-Lord Deios"}, {"not": {"card": "Jailhouse Manastorm"}}]}, "note": "Выше драконов: их здесь набирается пять, но имя даёт Дейос. С Манаштормом он только добавка."},
     {"id": "mage-secret", "archetype": "Secret Mage", "when": {"count": {"keyword": "secret", "type": "SPELL"}, "min": 3}},
-    {"id": "mage-dragon", "archetype": "Dragon Mage", "when": {"count": {"race": "DRAGON"}, "min": 5}},
+    {"id": "mage-yshaarj", "archetype": "Y'Shaarj Mage", "when": {"card": "Y'Shaarj, Titan Bane"}, "note": "Выше драконов: они здесь только сопровождение."},
+    {"id": "mage-vyranoth", "archetype": "Vyranoth Mage", "when": {"all": [{"card": "Vyranoth"}, {"count": {"race": "DRAGON"}, "min": 6}]}, "note": "Драконы с Виранот. Без драконов она только добавка."},
+    {"id": "mage-dragon", "archetype": "Dragon Mage", "when": {"all": [{"count": {"race": "DRAGON"}, "min": 6}, {"not": {"card": "Timelooper Toki"}}]}, "note": "До пяти драконов бывает в Burn Mage. С Токи имя даёт она."},
     {"id": "mage-cthun", "archetype": "C'Thun Mage", "when": {"card": "C'Thun, Eye of the Empire"}, "note": "Выше Токи: она бывает в колоде с К'Туном."},
-    {"id": "mage-big-spell", "archetype": "Big Spell Mage", "when": {"all": [{"card": "Spire Security"}, {"any": [{"card": "Isiset"}, {"count": {"type": "SPELL", "min_cost": 6}, "min": 3}]}]}, "note": "Spire Security играют и элементали, поэтому нужны ещё Изисет или три дорогих заклинания. Выше призыва и Токи: Кадгар, Изисет и Токи встречаются и здесь."},
-    {"id": "mage-elemental", "archetype": "Elemental Mage", "when": {"any": [{"count": {"race": "ELEMENTAL"}, "min": 7}, {"all": [{"count": {"race": "ELEMENTAL"}, "min": 6}, {"card": "Spire Security"}]}]}, "note": "В Burn Mage бывает до шести разных элементалей, поэтому шести хватает только вместе со Spire Security."},
-    {"id": "mage-summoner", "archetype": "Summoner Mage", "when": {"all": [{"group": "summoner", "min": 2}, {"any": [{"not": {"card": "Timelooper Toki"}}, {"cards": ["Khadgar", "Isiset"], "min": 1}]}]}, "note": "С Токи нужен Кадгар или Изисет: одни Constellar's Calling и Code Violet есть и в Toki Mage. Одна такая карта бывает и у Манашторма, поэтому нужны две. Выше Токи: она часто играет в призыве."},
+    {"id": "mage-nzoth", "archetype": "N'Zoth Mage", "when": {"card": "N'Zoth, Dream's End"}, "note": "Ниже силовых линий и Big Spell: там Н'Зот только добавка."},
+    {"id": "mage-auctioneer", "archetype": "Auctioneer Mage", "when": {"card": "Black Market Auctioneer"}},
+    {"id": "mage-prepared", "archetype": "Prepared Mage", "when": {"count": {"keyword": "prepare"}, "min": 5}, "note": "В остальных колодах карт с подготовкой не больше четырёх."},
+    {"id": "mage-arcane", "archetype": "Arcane Mage", "when": {"all": [{"cards": ["Azure King Malygos", "Azure Queen Sindragosa", "Azure Oathstone", "Sindragosa's Triumph"], "min": 2}, {"count": {"school": "ARCANE"}, "min": 7}, {"not": {"card": "Archmage Kalec"}}]}, "note": "Лазурные драконы и тайная магия. С Калесгосом это Burn Mage."},
+    {"id": "mage-burn", "archetype": "Burn Mage", "when": {"all": [{"group": "summoner", "max": 3}, {"any": [{"group": "burn", "min": 6}, {"all": [{"group": "burn", "min": 4}, {"not": {"card": "Jailhouse Manastorm"}}]}]}]}, "note": "Полный пакет урона важнее трёх карт призыва, но не четырёх. С Манаштормом нужно больше карт урона."},
+    {"id": "mage-summoner", "archetype": "Summoner Mage", "when": {"group": "summoner", "min": 3}, "note": "Пакет, который держит призыв. Одна-две такие карты бывают у Манашторма и Токи, поэтому нужны три."},
     {"id": "mage-yogg", "archetype": "Yogg Mage", "when": {"all": [{"card": "Mastermind Yogg-Saron"}, {"not": {"cards": ["Jailhouse Manastorm", "Timelooper Toki"], "min": 1}}]}, "note": "Йогг без Манашторма и Токи: с ними он только добавка. Выше урона: дешёвые карты урона есть и здесь."},
-    {"id": "mage-burn", "archetype": "Burn Mage", "when": {"group": "burn", "min": 3}, "note": "Одна-две карты из этого списка бывают и у Манашторма."},
+    {"id": "mage-burn-light", "archetype": "Burn Mage", "when": {"group": "burn", "min": 3}, "note": "Неполный пакет урона, если плана призыва нет. Одна-две карты из списка бывают и у Манашторма."},
     {"id": "mage-toki", "archetype": "Toki Mage", "when": {"card": "Timelooper Toki"}, "note": "Токи даёт имя, только если нет другого плана."},
     {"id": "mage-manastorm", "archetype": "Manastorm Mage", "when": {"card": "Jailhouse Manastorm"}, "note": "Манашторм есть почти во всех контрольных магах, поэтому правило последнее."}
   ]

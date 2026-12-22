@@ -20,13 +20,16 @@ from archetype_engine.learn import discover, suggest_rules  # noqa: E402
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--min-decks", type=int, default=20)
+ap.add_argument("--all", action="store_true", help="old decks too; archetypes changed names over time")
 ap.add_argument("--verbose", action="store_true")
 args = ap.parse_args()
 
 det = Detector()
 classes = defaultdict(list)
-for line in open(ROOT / "data/decks/standard.jsonl", encoding="utf-8"):
+for line in (x for path in sorted((ROOT / "data/decks").glob("*.jsonl")) for x in open(path, encoding="utf-8")):
     row = json.loads(line)
+    if not row["recent"] and not args.all:
+        continue
     view = det.view_code(row["code"])
     arrives = int(hashlib.md5(row["code"].encode()).hexdigest(), 16) % 2 == 0
     classes[row["class"]].append((row["archetype"], row["code"], view, arrives))
@@ -36,7 +39,7 @@ rows, false_alarms = [], 0
 for cls, decks in sorted(classes.items()):
     key = ("standard", cls)
     ruleset, all_rules = det.rulesets[key], det.rulesets[key].rules
-    known = [(a, KnownDeck(a, bag(v))) for a, _, v, arrives in decks if not arrives]
+    known = [(a, KnownDeck(a, v, bag(v))) for a, _, v, arrives in decks if not arrives]
     unseen = [(a, code) for a, code, _, arrives in decks if not arrives]
     stream = [code for _, code, _, arrives in decks if arrives]
     label = {code: a for a, code, _, _ in decks}

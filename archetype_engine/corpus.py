@@ -26,6 +26,7 @@ def similarity(a: frozenset, b: frozenset) -> float:
 @dataclass(frozen=True)
 class KnownDeck:
     archetype: str
+    view: DeckView
     bag: frozenset
 
 
@@ -47,7 +48,7 @@ class Corpus:
 
     def add(self, view: DeckView, archetype: str, hero_class: str | None = None) -> None:
         key = (view.deck.format, hero_class or view.hero_class)
-        self.decks[key].append(KnownDeck(archetype, bag(view)))
+        self.decks[key].append(KnownDeck(archetype, view, bag(view)))
         self._profiles.pop((key, archetype), None)
 
     def profile(self, key, archetype: str) -> tuple[Counter, int]:

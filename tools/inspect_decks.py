@@ -5,12 +5,12 @@ inspect_decks.py ROGUE "Mill Rogue"         cards typical for it and rare elsewh
 inspect_decks.py ROGUE "A" --vs "B"         the same, compared with one other archetype
 inspect_decks.py ROGUE --card "Aya, ..."    how archetypes split among decks with these cards (repeatable)
 inspect_decks.py ROGUE --info "Aya, ..."    card details: keywords, races, cost
-Add --all to include November decks (default: December only).
+Add --all to include old decks (default: recent only).
 """
 import argparse
 import json
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,16 +30,17 @@ args = ap.parse_args()
 det = Detector(similar=False, only_class="none")
 if args.info:
     sys.exit("\n".join(str(c) for c in det.db.by_id.values() if c.name == args.info) or "no such card")
-rows = []
+rows, dates = [], defaultdict(set)
 for line in (x for p in sorted((ROOT / "data/decks").glob("*.jsonl")) for x in open(p, encoding="utf-8")):
     r = json.loads(line)
     if r["class"] == args.cls.upper() and (args.all or r["recent"]):
         rows.append((r["archetype"], det.view(decode(r["code"]))))
+        dates[r["archetype"]].update({r["month"]} if "month" in r else ())
 if args.card:
     rows = [r for r in rows if all(c in r[1].cards for c in args.card)]
 if not args.archetype:
     for name, n in Counter(a for a, _ in rows).most_common():
-        print(f"{n:5}  {name}")
+        print(f"{n:5}  {name}  ({min(dates[name])} .. {max(dates[name])})" if dates[name] else f"{n:5}  {name}")
     sys.exit()
 mine = [v for a, v in rows if a == args.archetype]
 other = [v for a, v in rows if a != args.archetype and (not args.vs or a == args.vs)]

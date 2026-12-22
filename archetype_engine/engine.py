@@ -115,7 +115,12 @@ class Detector:
                 return self._similar(view, key, base)
             foreign = self.known.foreign_cards(view, key, rule.archetype)
             strange = len(foreign) + len(view.unknown)
-            confidence = ("low" if _is_below(LOW, similarity, strange)
+            # A deck clearly closer to another archetype: the rule is still the better guess, but only just.
+            rival = max(closest, key=closest.get, default=None)
+            doubtful = rival is not None and rival != rule.archetype and closest[rival] >= similarity + MIN_MARGIN
+            if doubtful:
+                others.insert(0, rival)
+            confidence = ("low" if doubtful or _is_below(LOW, similarity, strange)
                           else "medium" if _is_below(MEDIUM, similarity, strange) else "high")
             return Result(rule.archetype, self.names.get(rule.archetype), source="rule", rule=rule.id,
                           confidence=confidence, needs_review=confidence == "low", evidence=evidence,

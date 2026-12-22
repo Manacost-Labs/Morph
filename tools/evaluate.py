@@ -1,6 +1,6 @@
 """Score the rules against labelled decks.
 
-evaluate.py [--class ROGUE] [--decks file.jsonl] [--errors 20] [--full]
+evaluate.py [--class ROGUE] [--decks file.jsonl ...] [--errors 20] [--full]
 --full also uses the similar-deck fallback, leaving out the deck being scored.
 """
 import argparse
@@ -17,18 +17,18 @@ from archetype_engine.engine import Detector  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--class", dest="cls")
-ap.add_argument("--decks", default=str(ROOT / "data/decks/standard.jsonl"))
+ap.add_argument("--decks", nargs="+", type=Path, default=sorted((ROOT / "data/decks").glob("*.jsonl")))
 ap.add_argument("--errors", type=int, default=0, help="print this many wrong decks")
 ap.add_argument("--full", action="store_true")
 args = ap.parse_args()
 
 det = Detector(similar=args.full, only_class=args.cls)
-rows = [json.loads(line) for line in open(args.decks, encoding="utf-8")]
+rows = [json.loads(line) for path in args.decks for line in open(path, encoding="utf-8")]
 rows = [r for r in rows if not args.cls or r["class"] == args.cls.upper()]
 known = det.known.decks
 stats, trust = defaultdict(Counter), defaultdict(Counter)
 known = {key: list(decks) for key, decks in known.items()}
-confusion, per_rule, wrong = Counter(), defaultdict(Counter), []
+confusion, per_rule, wrong, recall = Counter(), defaultdict(Counter), [], defaultdict(Counter)
 for r in rows:
     if args.full:
         key = ("standard", r["class"])
@@ -37,6 +37,7 @@ for r in rows:
     res = det.detect(r["code"])
     outcome = "ok" if res.archetype == r["archetype"] else "none" if res.archetype is None else "wrong"
     if r["recent"]:
+        recall[r["class"], r["archetype"]][outcome] += 1
         trust[res.confidence][outcome] += 1
     for scope in (r["class"], "TOTAL"):
         for when in ("recent", "all") if r["recent"] else ("all",):
@@ -56,13 +57,15 @@ for scope in sorted(stats, key=lambda s: (s == "TOTAL", s)):
     n, a, g = s["recent", "n"] or 1, s["all", "n"], s["recent", "games"] or 1
     print(f"{scope:12} {s['recent','n']:7} {s['recent','ok']/n:7.2%} {s['recent','wrong']:6} {s['recent','none']:6} "
           f"{s['recent','games_ok']/g:9.2%}   {a:6} {s['all','ok']/a:7.2%}")
+macro = [c["ok"] / sum(c.values()) for c in recall.values()] or [0]
+print(f"average over {len(macro)} recent archetypes, rare ones count as much as popular: {sum(macro) / len(macro):.2%}")
 if args.full:
     print("\nconfidence on recent decks")
     for level in ("high", "medium", "low", "none"):
         c = trust[level]
         print(f"  {level:7} {sum(c.values()):6} decks, right {c['ok']}, wrong {c['wrong']}, no answer {c['none']}")
 if args.cls:
-    print("\nexpected -> got (rule) x count  [recent = December decks, the target]")
+    print("\nexpected -> got (rule) x count  [recent decks are the target]")
     for (want, got, rule, recent), n in sorted(confusion.items(), key=lambda kv: (-kv[0][3], -kv[1]))[:40]:
         print(f"  {'recent' if recent else 'old   '} {n:4}  {want} -> {got} ({rule})")
     print("\nrules (ok/wrong on all decks)")

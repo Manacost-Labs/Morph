@@ -94,6 +94,27 @@ class Detection(unittest.TestCase):
     def test_accuracy_does_not_regress(self):
         self.assertGreaterEqual(self.accuracy("decks/standard.jsonl"), 0.995)
         self.assertGreaterEqual(self.accuracy("holdout/standard.jsonl"), 0.985)
+        self.assertGreaterEqual(self.accuracy("holdout/standard_rare.jsonl"), 0.86)
+        self.assertGreaterEqual(self.accuracy("holdout/standard_streamers.jsonl"), 0.85)
+
+    def test_training_and_holdout_do_not_share_decks(self):
+        def codes(folder):
+            return {json.loads(line)["code"] for path in (DATA / folder).glob("*.jsonl")
+                    for line in path.read_text(encoding="utf-8").splitlines()}
+        self.assertEqual(codes("decks") & codes("holdout"), set())
+
+    def test_a_closer_rival_lowers_confidence(self):
+        checked = 0
+        with (DATA / "holdout/standard_streamers.jsonl").open(encoding="utf-8") as lines:
+            for row in map(json.loads, lines):
+                view = self.det.view_code(row["code"])
+                result = self.det.detect_view(view)
+                closest = self.det.known.closest(view, ("standard", view.hero_class))
+                rival = max(closest, key=closest.get)
+                if result.source == "rule" and closest[rival] >= closest.get(result.archetype, 0) + 0.1:
+                    checked += 1
+                    self.assertEqual((result.confidence, result.alternatives[0]), ("low", rival))
+        self.assertGreater(checked, 0)
 
 
 if __name__ == "__main__":
