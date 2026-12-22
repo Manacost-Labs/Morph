@@ -130,8 +130,9 @@ class Detection(unittest.TestCase):
         return seen[True] / sum(seen.values())
 
     def test_accuracy_does_not_regress(self):
-        self.assertGreaterEqual(self.accuracy("decks/standard.jsonl"), 0.994)
-        self.assertGreaterEqual(self.accuracy("holdout/standard.jsonl"), 0.985)
+        self.assertGreaterEqual(self.accuracy("decks/standard.jsonl"), 0.997)
+        self.assertGreaterEqual(self.accuracy("holdout/standard.jsonl"), 0.99)
+        self.assertGreaterEqual(self.accuracy("holdout/current.jsonl"), 0.96)
         self.assertGreaterEqual(self.accuracy("holdout/standard_rare.jsonl"), 0.86)
         self.assertGreaterEqual(self.accuracy("holdout/standard_streamers.jsonl"), 0.86)
         self.assertGreaterEqual(self.accuracy("holdout/standard_from_wild.jsonl"), 0.88)
@@ -139,10 +140,14 @@ class Detection(unittest.TestCase):
         self.assertGreaterEqual(self.accuracy("holdout/wild_unusual.jsonl"), 0.92)
 
     def test_training_and_holdout_do_not_share_decks(self):
-        def codes(folder):
-            return {json.loads(line)["code"] for path in (DATA / folder).glob("*.jsonl")
+        def contents(code):  # one deck can have several codes: another format mark, another card order
+            view = self.det.view_code(code)
+            return self.det.key(view), frozenset(view.deck.cards), frozenset(view.deck.sideboard)
+
+        def decks(folder):
+            return {contents(json.loads(line)["code"]) for path in (DATA / folder).glob("*.jsonl")
                     for line in path.read_text(encoding="utf-8").splitlines()}
-        self.assertEqual(codes("decks") & codes("holdout"), set())
+        self.assertEqual(decks("decks") & decks("holdout"), set())
 
     def test_a_closer_rival_lowers_confidence(self):
         checked = 0

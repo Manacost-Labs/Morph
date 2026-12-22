@@ -31,5 +31,39 @@
       "^Shudderwock ",
       "Shudder "
     ]
+  ],
+  "redefined": [
+    {
+      "format": "standard",
+      "class": "WARRIOR",
+      "was": [
+        "N'Zoth Warrior",
+        "C'Thun Warrior"
+      ],
+      "now": "Lo'Gosh Warrior",
+      "when": {
+        "card": "Lo'Gosh, Blood Fighter"
+      },
+      "note": "В середине декабря 2026 план стали называть по Ло'Гошу: в ноябрьском каталоге с Н'Зотом 165 колод N'Zoth Warrior, в каталоге от 22.12 — 22 Lo'Gosh Warrior и 1 N'Zoth Warrior; с К'Туном 2 из 2"
+    },
+    {
+      "format": "wild",
+      "class": "ROGUE",
+      "was": [
+        "Yogg Rogue"
+      ],
+      "now": "Illusionist Rogue",
+      "when": {
+        "all": [
+          {
+            "card": "Kobold Illusionist"
+          },
+          {
+            "card": "Mastermind Yogg-Saron"
+          }
+        ]
+      },
+      "note": "В ноябрьском каталоге названия смешаны (67 и 23), в каталоге от 22.12 все 18 колод — Illusionist Rogue"
+    }
   ]
 }

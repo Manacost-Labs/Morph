@@ -2,9 +2,10 @@ import json
 import unittest
 
 from archetype_engine.cards import CardDB
+from archetype_engine.engine import Detector
 from archetype_engine.rules import RuleError, match, validate
 from archetype_engine.store import DATA
-from tools.import_decks import UNNAMED, current_name
+from tools.import_decks import UNNAMED, current_name, redefined
 
 
 class Import(unittest.TestCase):
@@ -21,11 +22,22 @@ class Import(unittest.TestCase):
                              ("Blood DK", True), ("Burn Mage", True), ("Zoolock", True)):
             self.assertEqual(UNNAMED.match(current_name(label, renames)) is None, named, label)
 
+    def test_names_follow_a_moved_definition(self):
+        renames = json.loads((DATA / "renames.json").read_text(encoding="utf-8"))
+        detector = Detector(similar=False, only_class="warrior")
+        rows = map(json.loads, (DATA / "decks/standard_streamers.jsonl").read_text(encoding="utf-8").splitlines())
+        code = next(r["code"] for r in rows if (r.get("was"), r["archetype"]) == ("C'Thun Warrior", "Lo'Gosh Warrior"))
+        self.assertEqual(redefined("C'Thun Warrior", code, renames, detector), "Lo'Gosh Warrior")
+        self.assertEqual(redefined("Quest Warrior", code, renames, detector), "Quest Warrior")
+        self.assertEqual(detector.detect(code).archetype, "Lo'Gosh Warrior")
+
     def test_stored_decks_use_current_names(self):
         renames = json.loads((DATA / "renames.json").read_text(encoding="utf-8"))
+        detector = Detector(similar=False)
         for path in [*(DATA / "decks").glob("*.jsonl"), *(DATA / "holdout").glob("*.jsonl")]:
             for row in map(json.loads, path.read_text(encoding="utf-8").splitlines()):
-                self.assertEqual(current_name(row.get("was", row["archetype"]), renames), row["archetype"])
+                name = current_name(row.get("was", row["archetype"]), renames)
+                self.assertEqual(redefined(name, row["code"], renames, detector), row["archetype"])
 
 
 class DeckSize(unittest.TestCase):
