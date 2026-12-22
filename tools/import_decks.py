@@ -3,7 +3,8 @@
 import_decks.py new.jsonl --out data/decks/more.jsonl     clean a new batch (code, class, archetype, recent, games)
 import_decks.py data/decks/*.jsonl                        apply data/renames.json to existing files in place
 
-The original label is kept in "was". Decks with a label that is only a class or a set of runes are dropped.
+The original label is kept in "was". A label is stored as the plan alone: the engine
+computes modifiers such as XL itself. Decks labelled only with a class are dropped.
 """
 import argparse
 import json
@@ -15,13 +16,18 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from archetype_engine.store import write_text  # noqa: E402
 
-UNNAMED = re.compile(r"^([BFU]{1,4} )?(DK|Death Knight|Demon Hunter|Druid|Hunter|Mage|Paladin|Priest|Rogue|Shaman|Warlock|Warrior)$")
+CLASSES = "DK|DH|Death Knight|Demon Hunter|Druid|Hunter|Mage|Paladin|Priest|Rogue|Shaman|Warlock|Warrior|Neutral"
+UNNAMED = re.compile(f"^({CLASSES})$")
 
 
-def current_name(archetype: str, renames: dict) -> str:
-    if archetype in renames["names"]:
-        return renames["names"][archetype]
-    return re.sub(renames["drop_prefix"], "", archetype)  # runes in front of the name, as in "BUU Egg DK"
+def current_name(label: str, renames: dict) -> str:
+    """The plan: without what the deck itself shows (runes, 40 cards, no duplicates) and under its current name."""
+    if label in renames["names"]:
+        return renames["names"][label]
+    plan = re.sub(renames["drop_prefix"], "", label)
+    for pattern, spelling in renames["spelling"]:
+        plan = re.sub(pattern, spelling, plan)
+    return renames["names"].get(plan, plan)
 
 
 def main() -> None:
@@ -36,9 +42,9 @@ def main() -> None:
         kept, renamed = [], 0
         for row in rows:
             label = row.get("was", row["archetype"])
-            if UNNAMED.match(label):
-                continue
             name = current_name(label, renames)
+            if UNNAMED.match(name):
+                continue
             row.pop("was", None)
             row["archetype"] = name
             if name != label:

@@ -20,7 +20,9 @@ jobs:
       - run: python -m unittest
       - run: python -m archetype_engine check
       - run: python tools/evaluate.py --full --decks data/holdout/standard.jsonl
-      - run: python tools/evaluate.py --full --decks data/holdout/standard_rare.jsonl data/holdout/standard_streamers.jsonl
+      - run: python tools/evaluate.py --full --decks data/holdout/standard_rare.jsonl data/holdout/standard_streamers.jsonl data/holdout/standard_from_wild.jsonl
+      - run: python tools/evaluate.py --format wild --full --decks data/holdout/wild.jsonl
+      - run: python tools/evaluate.py --format wild --full --decks data/holdout/wild_unusual.jsonl
   docker:
     runs-on: ubuntu-latest
     steps:

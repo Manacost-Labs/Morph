@@ -58,6 +58,7 @@ class DeckView:
             self.cards.setdefault(card.name, card)
             self.copies[card.name] += count
         self.sideboard = {db.by_id[d].name for d, _, _ in deck.sideboard if d in db.by_id}
+        self.unknown_sideboard = [d for d, _, _ in deck.sideboard if d not in db.by_id]
         self.hero_class = db.heroes.get(deck.hero) or self._class_from_cards()
         self.runes = tuple(max((c.runes[i] for c in self.cards.values()), default=0) for i in range(3))
 

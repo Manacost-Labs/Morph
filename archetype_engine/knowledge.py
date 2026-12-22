@@ -130,8 +130,7 @@ def check(store: Store | None = None, codes=()) -> list[str]:
                 problems.append(f"{rule.id}: every card it relies on left {fmt}, the rule is dead")
             elif gone:
                 problems.append(f"{rule.id}: cards left {fmt}: {', '.join(gone)}")
-            if rule.archetype not in detector.names:
-                problems.append(f"{rule.id}: no Russian name for {rule.archetype}")
+    problems += [f"no Russian name for {name}" for name in sorted(detector.archetypes() - detector.names.keys())]
     problems += _check_rotation(detector, codes)
     return problems
 

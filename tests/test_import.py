@@ -11,12 +11,15 @@ class Import(unittest.TestCase):
     def test_retired_names_become_current(self):
         renames = json.loads((DATA / "renames.json").read_text(encoding="utf-8"))
         for old, new in (("BUU Egg DK", "Egg DK"), ("BBB Harold DK", "Harold Blood DK"), ("XL Rafaamlock", "Rafaamlock"),
-                         ("Burn Mage", "Burn Mage"), ("FF Frost DK", "Frost DK")):
+                         ("Burn Mage", "Burn Mage"), ("FF Frost DK", "Frost DK"),
+                         ("XL HL Exodia Mage", "Exodia Mage"), ("Even Death Knight", "Even DK")):
             self.assertEqual(current_name(old, renames), new)
 
     def test_class_alone_is_not_a_name(self):
-        self.assertTrue(all(UNNAMED.match(name) for name in ("DK", "BU DK", "Warrior", "Demon Hunter")))
-        self.assertFalse(any(UNNAMED.match(name) for name in ("Blood DK", "Burn Mage", "Zoolock")))
+        renames = json.loads((DATA / "renames.json").read_text(encoding="utf-8"))
+        for label, named in (("DK", False), ("BU DK", False), ("XL HL Warrior", False), ("Demon Hunter", False),
+                             ("Blood DK", True), ("Burn Mage", True), ("Zoolock", True)):
+            self.assertEqual(UNNAMED.match(current_name(label, renames)) is None, named, label)
 
     def test_stored_decks_use_current_names(self):
         renames = json.loads((DATA / "renames.json").read_text(encoding="utf-8"))

@@ -20,6 +20,7 @@ from archetype_engine.learn import discover, suggest_rules  # noqa: E402
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--min-decks", type=int, default=20)
+ap.add_argument("--format", default="standard", choices=("standard", "wild"))
 ap.add_argument("--all", action="store_true", help="old decks too; archetypes changed names over time")
 ap.add_argument("--verbose", action="store_true")
 args = ap.parse_args()
@@ -31,13 +32,15 @@ for line in (x for path in sorted((ROOT / "data/decks").glob("*.jsonl")) for x i
     if not row["recent"] and not args.all:
         continue
     view = det.view_code(row["code"])
+    if det.key(view)[0] != args.format:
+        continue
     arrives = int(hashlib.md5(row["code"].encode()).hexdigest(), 16) % 2 == 0
     classes[row["class"]].append((row["archetype"], row["code"], view, arrives))
 
 ROUNDS = 3
 rows, false_alarms = [], 0
 for cls, decks in sorted(classes.items()):
-    key = ("standard", cls)
+    key = (args.format, cls)
     ruleset, all_rules = det.rulesets[key], det.rulesets[key].rules
     known = [(a, KnownDeck(a, v, bag(v))) for a, _, v, arrives in decks if not arrives]
     unseen = [(a, code) for a, code, _, arrives in decks if not arrives]
@@ -58,7 +61,7 @@ for cls, decks in sorted(classes.items()):
             continue
         setup(hidden)
         admits = sum(det.detect(c).needs_review for c in mine) / len(mine)
-        before = {code: det.detect(code).archetype for code in stream if label[code] != hidden}
+        before = {code: det.detect(code).plan for code in stream if label[code] != hidden}
         confirmed, history = [], []
         for _ in range(ROUNDS):
             new = [code for found in discover(det, stream) for code, _, _ in found.group.decks
@@ -69,10 +72,10 @@ for cls, decks in sorted(classes.items()):
                 drafts = suggest_rules(det, key, hidden, [det.view_code(c) for c in confirmed])
                 det.learn(hidden, hidden, key, [d.when for d in drafts], new)
             after = [det.detect(code) for a, code in unseen if a == hidden]
-            history.append(sum(r.archetype == hidden for r in after) / len(after))
+            history.append(sum(r.plan == hidden for r in after) / len(after))
         # Counted on decks nobody labelled for the engine, not on the ones the rules were checked against.
         before = {code: old for code, old in before.items() if code not in confirmed}
-        harmed = sum(det.detect(code).archetype == hidden and old == label[code] for code, old in before.items())
+        harmed = sum(det.detect(code).plan == hidden and old == label[code] for code, old in before.items())
         rules = [r.when for r in ruleset.rules if r.id.startswith("learned:")]
         rows.append((hidden, len(mine), admits, bool(confirmed), history, harmed / max(1, len(before)), rules))
     ruleset.rules = all_rules

@@ -22,13 +22,13 @@
      "note": "До трёх карт насыщения бывает и у других планов, от четырёх это сам план. Руны имя не меняют"},
     {"id": "dk-nzoth-unholy", "archetype": "Unholy N'Zoth DK",
      "when": {"all": [{"card": "N'Zoth, Dream's End"}, {"runes": {"unholy": 3}}]}},
-    {"id": "dk-egg", "archetype": "Egg DK", "when": {"card": "The Egg of Khelos"},
-     "note": "Выше Н'Зота: в октябре и ноябре яйцо с Н'Зотом называли N'Zoth Handbuff DK, в декабре те же списки зовут Egg DK"},
     {"id": "dk-vyranoth-handbuff", "archetype": "Vyranoth DK", "when": {"cards": ["Vyranoth", "Fleshshape"]},
      "note": "Виранот в колоде с усилением руки даёт имя даже рядом с Н'Зотом. В кровавой колоде имя остаётся за Н'Зотом"},
     {"id": "dk-nzoth-handbuff", "archetype": "N'Zoth Handbuff DK",
      "when": {"all": [{"cards": ["N'Zoth, Dream's End", "Fleshshape", "Chromatic Broodmother"]}, {"cards": ["Gruesome Nightmare", "Blood Tap"], "min": 1}]},
      "note": "Нужен тот же пакет усиления руки, что у Handbuff DK. С одной-двумя такими картами новые колоды зовут просто N'Zoth DK"},
+    {"id": "dk-egg", "archetype": "Egg DK", "when": {"card": "The Egg of Khelos"},
+     "note": "Ниже полного пакета усиления руки, но выше простого Н'Зота: в октябре и ноябре яйцо с Н'Зотом называли N'Zoth Handbuff DK, в декабре те же списки зовут Egg DK"},
     {"id": "dk-nzoth", "archetype": "N'Zoth DK", "when": {"card": "N'Zoth, Dream's End"}},
     {"id": "dk-handbuff", "archetype": "Handbuff DK",
      "when": {"all": [{"cards": ["Fleshshape", "Chromatic Broodmother"]}, {"cards": ["Gruesome Nightmare", "Blood Tap"], "min": 1}]}},
@@ -62,6 +62,7 @@
      "note": "Тал'ена есть в каждой четвёртой колоде класса, поэтому правило почти последнее: только смешанные руны без другого плана"},
     {"id": "dk-zuramat", "archetype": "Zuramat DK", "when": {"card": "Zuramat's Prison"},
      "note": "Карта даёт имя, только если нет другого плана"},
+    {"id": "dk-yshaarj", "archetype": "Y'Shaarj DK", "when": {"card": "Y'Shaarj, Titan Bane"}, "note": "Только если другого плана нет"},
     {"id": "dk-deios", "archetype": "Deios DK", "when": {"card": "Chrono-Lord Deios"},
      "note": "Ниже Тал'ены: когда есть обе карты, имя почти всегда даёт она"}
   ]
