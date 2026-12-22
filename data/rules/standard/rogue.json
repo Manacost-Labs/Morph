@@ -11,12 +11,10 @@
   },
   "rules": [
     {"id": "rogue-quest", "archetype": "Quest Rogue", "when": {"card": "Lie in Wait"}},
-    {"id": "rogue-sneaky-burn", "archetype": "Sneaky Burn Rogue",
-     "when": {"all": [{"group": "si7", "min": 3}, {"cards": ["Chrono Daggers", "Rite of Twilight"]}]},
-     "note": "Пакет ШРУ плюс урон от кинжалов. Без Обряда сумерек это просто Sneaky."},
     {"id": "rogue-burn", "archetype": "Burn Rogue",
      "when": {"all": [{"group": "burn"}, {"not": {"any": [{"count": {"keyword": "herald"}, "min": 3}, {"all": [{"card": "Maniacal Follower"}, {"group": "herald_payoff", "min": 1}, {"not": {"card": "Aya, Lotus Kingpin"}}]}]}}]},
      "note": "Вестники с картой, ради которой они нужны, важнее урона. Нужны все три карты: кинжалы с Геомансером, но без Обряда сумерек, бывают в AYAYA, Sneaky и Morchie."},
+    {"id": "rogue-sneaky-burn", "archetype": "Sneaky Burn Rogue", "when": {"all": [{"group": "si7", "min": 3}, {"cards": ["Chrono Daggers", "Rite of Twilight"]}]}, "note": "Пакет ШРУ плюс урон от кинжалов, но без Геомансера: с ним колода зовётся просто Burn. Без Обряда сумерек это Sneaky."},
     {"id": "rogue-ayaya-harold", "archetype": "AYAYA Harold Rogue",
      "when": {"all": [{"cards": ["Aya, Lotus Kingpin", "Time Adm'ral Hooktail", "Maniacal Follower"]}, {"group": "herald_payoff", "min": 1}]},
      "note": "Оба плана целиком. Один Смертокрыл без Маниакального последователя ещё не делает AYAYA Гарольдом."},

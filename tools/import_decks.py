@@ -14,6 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from archetype_engine.engine import Detector  # noqa: E402
+from archetype_engine.rules import match  # noqa: E402
 from archetype_engine.store import write_text  # noqa: E402
 
 CLASSES = "DK|DH|Death Knight|Demon Hunter|Druid|Hunter|Mage|Paladin|Priest|Rogue|Shaman|Warlock|Warrior|Neutral"
@@ -30,19 +32,30 @@ def current_name(label: str, renames: dict) -> str:
     return renames["names"].get(plan, plan)
 
 
+def redefined(name: str, code: str, renames: dict, detector: Detector) -> str:
+    """The name such a deck has now, when the source kept both names but moved the line between them."""
+    changes = [c for c in renames["redefined"] if name in c["was"]]
+    if changes:
+        view = detector.view_code(code)
+        for change in changes:
+            if detector.key(view) == (change["format"], change["class"]) and match(change["when"], view, {}) is not None:
+                return change["now"]
+    return name
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("decks", nargs="+", type=Path)
     ap.add_argument("--out", type=Path, help="write everything here instead of changing the files")
     args = ap.parse_args()
     renames = json.loads((ROOT / "data/renames.json").read_text(encoding="utf-8"))
-    result = {}
+    detector, result = Detector(similar=False), {}
     for path in args.decks:
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
         kept, renamed = [], 0
         for row in rows:
             label = row.get("was", row["archetype"])
-            name = current_name(label, renames)
+            name = redefined(current_name(label, renames), row["code"], renames, detector)
             if UNNAMED.match(name):
                 continue
             row.pop("was", None)

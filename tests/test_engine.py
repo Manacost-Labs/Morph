@@ -130,8 +130,9 @@ class Detection(unittest.TestCase):
         return seen[True] / sum(seen.values())
 
     def test_accuracy_does_not_regress(self):
-        self.assertGreaterEqual(self.accuracy("decks/standard.jsonl"), 0.994)
-        self.assertGreaterEqual(self.accuracy("holdout/standard.jsonl"), 0.985)
+        self.assertGreaterEqual(self.accuracy("decks/standard.jsonl"), 0.997)
+        self.assertGreaterEqual(self.accuracy("holdout/standard.jsonl"), 0.99)
+        self.assertGreaterEqual(self.accuracy("holdout/current.jsonl"), 0.96)
         self.assertGreaterEqual(self.accuracy("holdout/standard_rare.jsonl"), 0.86)
         self.assertGreaterEqual(self.accuracy("holdout/standard_streamers.jsonl"), 0.86)
         self.assertGreaterEqual(self.accuracy("holdout/standard_from_wild.jsonl"), 0.88)
