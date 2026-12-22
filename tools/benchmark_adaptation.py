@@ -39,7 +39,7 @@ rows, false_alarms = [], 0
 for cls, decks in sorted(classes.items()):
     key = ("standard", cls)
     ruleset, all_rules = det.rulesets[key], det.rulesets[key].rules
-    known = [(a, KnownDeck(a, bag(v))) for a, _, v, arrives in decks if not arrives]
+    known = [(a, KnownDeck(a, v, bag(v))) for a, _, v, arrives in decks if not arrives]
     unseen = [(a, code) for a, code, _, arrives in decks if not arrives]
     stream = [code for _, code, _, arrives in decks if arrives]
     label = {code: a for a, code, _, _ in decks}

@@ -89,20 +89,9 @@ def _accept(item: dict, name: str, name_ru: str | None, store: Store, force: boo
 
 
 def _answers(detector: Detector, key, deck) -> str | None:
-    """The rules' answer for a known deck, rebuilt from its card names."""
-    view = _View(detector, deck)
-    hit = next(iter(detector.rulesets[key].matches(view)), None)
+    """What the rules alone say about a known deck."""
+    hit = next(iter(detector.rulesets[key].matches(deck.view)), None)
     return hit[0].archetype if hit else None
-
-
-class _View:
-    """Just enough of a DeckView to run rules on a deck kept as card names."""
-
-    def __init__(self, detector: Detector, deck):
-        names = Counter(name for name, _ in deck.bag if isinstance(name, str))
-        self.cards = {name: detector.db.by_name[name] for name in names}
-        self.copies, self.sideboard = names, set()
-        self.runes = tuple(max((c.runes[i] for c in self.cards.values()), default=0) for i in range(3))
 
 
 def forget(name: str, store: Store | None = None) -> None:

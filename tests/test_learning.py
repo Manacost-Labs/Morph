@@ -84,6 +84,17 @@ class LearningLoop(TempData):
     def test_nothing_is_reported_when_nothing_is_new(self):
         self.assertEqual(discover(Detector(self.store), self.old_codes[:120]), [])
 
+    def test_every_class_can_learn(self):
+        """accept() runs all rules of the class on its known decks: size, sideboard, runes and the rest."""
+        codes = {r["class"]: r["code"] for r in deck_rows()}
+        for hero_class in ("WARLOCK", "PALADIN", "DEATHKNIGHT"):
+            with self.subTest(hero_class):
+                code = codes[hero_class]
+                card = next(iter(Detector(self.store).view_code(code).cards))
+                item = {"class": hero_class, "format": "standard", "decks": [code], "rules": [{"card": card}]}
+                knowledge.accept(item, f"Test {hero_class}", "Тест", self.store, force=True)
+                self.assertEqual(Detector(self.store).detect(code).archetype, f"Test {hero_class}")
+
     def test_harmful_rule_is_refused_and_not_saved(self):
         item = {"class": "DEMONHUNTER", "format": "standard", "decks": self.new_codes[:5],
                 "rules": [{"card": "C'Thun, Eye of the Empire"}]}
