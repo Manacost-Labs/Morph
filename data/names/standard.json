@@ -1,4 +1,8 @@
 {
+  "6 7 Shredslock": {
+    "ru": "Дракон Чернокнижник на обрывках",
+    "proposed": true
+  },
   "AYAYA Harold Rogue": {
     "ru": "Айя Разбойник на возвещении"
   },
@@ -119,6 +123,10 @@
   "C'Thun Warrior": {
     "ru": "К'Тун Воин"
   },
+  "CaprioDi Warrior": {
+    "ru": "Исондра Воин с Астралозубом",
+    "proposed": true
+  },
   "Chef Druid": {
     "ru": "Шеф Друид"
   },
@@ -169,6 +177,10 @@
   },
   "Demon Warlock": {
     "ru": "Демонолок"
+  },
+  "Divergence Warlock": {
+    "ru": "Агамагган Чернокнижник с Темницей Зурамата",
+    "proposed": true
   },
   "Dragon Hunter": {
     "ru": "Дракон Охотник"
@@ -302,6 +314,10 @@
   "Hybrid Warrior": {
     "ru": "Гибрид Воин"
   },
+  "IMPFERNAL Hunter": {
+    "ru": "Бес-инфернал Охотник",
+    "proposed": true
+  },
   "IMPFERNAL Warlock": {
     "ru": "Бес-инфернал Чернокнижник"
   },
@@ -377,11 +393,19 @@
   "Mill Rogue": {
     "ru": "Милл Разбойник"
   },
+  "Moragg Warlock": {
+    "ru": "Морагг Чернокнижник",
+    "proposed": true
+  },
   "Morchie Rogue": {
     "ru": "Морхи Разбойник"
   },
   "Mother Hunter": {
     "ru": "МАТРИАРХ Охотник"
+  },
+  "Mother Rogue": {
+    "ru": "МАТРИАРХ Разбойник",
+    "proposed": true
   },
   "Mug Quest Shaman": {
     "ru": "Граб Квест Шаман"
@@ -434,6 +458,9 @@
   "Neptulon Shaman": {
     "ru": "Нептулон Шаман"
   },
+  "No Hand Hunter": {
+    "ru": "Фейс Охотник на единичках"
+  },
   "No Minion DH": {
     "ru": "Спелл Охотник на демонов"
   },
@@ -454,6 +481,10 @@
   },
   "Plague DK": {
     "ru": "Чумный Рыцарь Смерти"
+  },
+  "Prepared DK": {
+    "ru": "Рыцарь смерти на подготовке",
+    "proposed": true
   },
   "Prepared Mage": {
     "ru": "Маг на подготовке"
@@ -503,6 +534,10 @@
   "Rainbow Shaman": {
     "ru": "Радужный Шаман"
   },
+  "Rat Trap Hunter": {
+    "ru": "КР1С-0-Л0В Охотник",
+    "proposed": true
+  },
   "Raza DH": {
     "ru": "Раза Охотник на демонов"
   },
@@ -526,6 +561,10 @@
   },
   "Sneaky Rogue": {
     "ru": "Матиас Разбойник"
+  },
+  "Sneaky Two-Bit Rogue": {
+    "ru": "Смутьян Разбойник на скрытности",
+    "proposed": true
   },
   "Soothsayer Priest": {
     "ru": "Жрец на подготовке"
@@ -601,6 +640,10 @@
   },
   "Vyranoth Mage": {
     "ru": "Виранот Маг"
+  },
+  "Wallow Shredslock": {
+    "ru": "Чернокнижник на обрывках с Иводревом",
+    "proposed": true
   },
   "Wallow Warlock": {
     "ru": "Чернокнижник на темных дарах"

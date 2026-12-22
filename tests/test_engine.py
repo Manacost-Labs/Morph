@@ -104,9 +104,18 @@ class Detection(unittest.TestCase):
         code = "AAEBAR8AD/gIjbsDtrsDzr4D6soF0fgFjpYGlaIG/MAGsf0GgpgHmacHmqcHm6cH66wHAAA="
         self.assertEqual(self.det.detect(code).plan, "Splendiferous Whizbang")
 
-    def test_every_archetype_has_a_russian_name(self):
-        used = {r.archetype for rs in self.det.rulesets.values() for r in rs.rules}
-        self.assertEqual(used - set(self.det.names), set())
+    def test_every_archetype_has_both_names(self):
+        self.assertEqual(self.det.archetypes() - set(self.det.names), set())
+        for english, russian in self.det.names.items():
+            self.assertNotRegex(english, "[а-яёА-ЯЁ]")
+            self.assertTrue(russian)
+
+    def test_fixed_terms_are_translated_one_way(self):
+        for english, russian in self.det.names.items():
+            if "Big " in english:
+                self.assertIn("Биг ", russian, english)
+            if "Boar" in english:
+                self.assertIn("на Элвиннских вепрях", russian, english)
 
     def test_all_classes_present(self):
         for fmt in ("standard", "wild"):

@@ -91,6 +91,11 @@ class Detector:
         for code in codes:
             self.known.add(self.view_code(code), archetype, key)
 
+    def archetypes(self) -> set[str]:
+        """Every plan an answer can carry: named by a rule or taken from a similar known deck."""
+        return ({rule.archetype for ruleset in self.rulesets.values() for rule in ruleset.rules}
+                | {deck.archetype for decks in self.known.decks.values() for deck in decks})
+
     def view(self, deck: Deck) -> DeckView:
         return DeckView(deck, self.db)
 
